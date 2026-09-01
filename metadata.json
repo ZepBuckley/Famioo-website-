@@ -1,0 +1,8 @@
+{
+  "name": "Famioo - Family Sanctuary",
+  "description": "Your family's private digital home to organise everyday life, share memories, and stay connected in one calm space.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
