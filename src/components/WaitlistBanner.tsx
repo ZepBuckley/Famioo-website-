@@ -3,6 +3,7 @@ import { ArrowRight, Check, Shield } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 export const WaitlistBanner: React.FC = () => {
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -17,6 +18,9 @@ export const WaitlistBanner: React.FC = () => {
 
     try {
       const formData = new FormData();
+      if (name.trim()) {
+        formData.append('name', name.trim());
+      }
       formData.append('email', email.trim());
 
       const response = await fetch('https://formbold.com/s/oaYn4', {
@@ -77,9 +81,31 @@ export const WaitlistBanner: React.FC = () => {
 
               {/* Inline Form */}
               <form
+                action="https://formbold.com/s/oaYn4"
+                method="POST"
                 onSubmit={handleSubmit}
-                className="flex flex-col sm:flex-row items-stretch sm:items-end justify-center gap-3 sm:gap-4 max-w-lg mx-auto"
+                className="flex flex-col sm:flex-row items-stretch sm:items-end justify-center gap-3 sm:gap-4 max-w-2xl mx-auto"
               >
+                {/* Person's Name */}
+                <div className="flex-1 text-left">
+                  <label
+                    htmlFor="waitlist-name"
+                    className="block text-xs font-semibold text-white mb-1.5 ml-1"
+                  >
+                    Your Name
+                  </label>
+                  <input
+                    id="waitlist-name"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="Sarah Smith"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className="w-full bg-white text-[#1A1A2E] placeholder:text-stone-400 px-4 py-3.5 rounded-xl border border-[#5A7A61] focus:outline-none focus:ring-2 focus:ring-white shadow-xs text-sm"
+                  />
+                </div>
+
                 {/* Email Address */}
                 <div className="flex-1 text-left">
                   <label
@@ -136,7 +162,7 @@ export const WaitlistBanner: React.FC = () => {
                 🎉 You're on the list!
               </h3>
               <p className="text-white/90 text-sm sm:text-base font-normal leading-relaxed">
-                We'll let you know when we launch.
+                {name ? `Thank you, ${name}! ` : ''}We'll let you know when we launch.
               </p>
             </div>
           )}
