@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, ShieldCheck, Sparkles, HelpCircle } from 'lucide-react';
+import { Check, ShieldCheck } from 'lucide-react';
 import { motion } from 'motion/react';
 
 interface PricingProps {
@@ -7,13 +7,12 @@ interface PricingProps {
 }
 
 export const Pricing: React.FC<PricingProps> = ({ onStartTrial }) => {
-  const [billingCycle, setBillingCycle] = useState<'monthly' | 'annual'>('monthly');
   const [currency, setCurrency] = useState<'GBP' | 'USD' | 'EUR'>('GBP');
 
   const prices = {
-    GBP: { monthly: '£5', annual: '£48', symbol: '£', period: '/ month' },
-    USD: { monthly: '$6', annual: '$58', symbol: '$', period: '/ month' },
-    EUR: { monthly: '€6', annual: '€58', symbol: '€', period: '/ month' },
+    GBP: { amount: '£5', symbol: '£' },
+    USD: { amount: '$6', symbol: '$' },
+    EUR: { amount: '€6', symbol: '€' },
   };
 
   const currentPrice = prices[currency];
@@ -40,36 +39,8 @@ export const Pricing: React.FC<PricingProps> = ({ onStartTrial }) => {
           Start free with the essentials, upgrade when you're ready.
         </p>
 
-        {/* Currency & Billing Cycle Switcher */}
-        <div className="flex flex-wrap items-center justify-center gap-4 mt-8">
-          <div className="bg-[#6B8F71] p-1 rounded-full flex items-center text-xs font-semibold border border-[#5A7A61]">
-            <button
-              type="button"
-              onClick={() => setBillingCycle('monthly')}
-              className={`px-4 py-1.5 rounded-full transition-all cursor-pointer ${
-                billingCycle === 'monthly'
-                  ? 'bg-white text-[#1A1A2E] shadow-2xs'
-                  : 'text-white/90 hover:text-white'
-              }`}
-            >
-              Monthly
-            </button>
-            <button
-              type="button"
-              onClick={() => setBillingCycle('annual')}
-              className={`px-4 py-1.5 rounded-full transition-all flex items-center gap-1.5 cursor-pointer ${
-                billingCycle === 'annual'
-                  ? 'bg-white text-[#1A1A2E] shadow-2xs'
-                  : 'text-white/90 hover:text-white'
-              }`}
-            >
-              <span className="text-[#070808]">Annual</span>
-              <span className="bg-white text-[#5A7A61] text-[10px] px-2 py-0.5 rounded-full font-bold">
-                Save 20%
-              </span>
-            </button>
-          </div>
-
+        {/* Currency Switcher */}
+        <div className="flex items-center justify-center gap-4 mt-8">
           <div className="flex items-center gap-1 bg-[#6B8F71] p-1 rounded-full text-xs font-medium text-white border border-[#5A7A61]">
             {(['GBP', 'USD', 'EUR'] as const).map((curr) => (
               <button
@@ -118,10 +89,10 @@ export const Pricing: React.FC<PricingProps> = ({ onStartTrial }) => {
               </span>
               <div className="flex items-baseline gap-1 mt-2">
                 <span className="font-serif-editorial text-4xl sm:text-5xl font-bold text-[#1A1A2E]">
-                  {billingCycle === 'monthly' ? currentPrice.monthly : currentPrice.annual}
+                  {currentPrice.amount}
                 </span>
                 <span className="text-sm font-medium text-[#6B7280]">
-                  {billingCycle === 'monthly' ? '/ month' : '/ year (all inclusive)'}
+                  / month
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-[#6B7280] mt-2">
