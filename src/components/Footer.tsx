@@ -118,11 +118,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
             </ul>
             <div className="pt-2">
               <a
-                href="mailto:hello@famioo.co.uk"
+                href="mailto:hello@famioo.app"
                 className="text-xs text-[#5A7A61] font-semibold hover:text-[#6B8F71] flex items-center gap-1.5"
               >
                 <Mail className="w-3.5 h-3.5" />
-                <span>hello@famioo.co.uk</span>
+                <span>hello@famioo.app</span>
               </a>
             </div>
           </div>

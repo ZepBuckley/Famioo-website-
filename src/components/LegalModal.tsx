@@ -106,8 +106,8 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
                   <Mail className="w-5 h-5 text-[#6B8F71]" />
                   <div>
                     <div className="font-bold text-[#1A1A2E]">Direct Email</div>
-                    <a href="mailto:hello@famioo.co.uk" className="text-[#5A7A61] font-semibold hover:underline">
-                      hello@famioo.co.uk
+                    <a href="mailto:hello@famioo.app" className="text-[#5A7A61] font-semibold hover:underline">
+                      hello@famioo.app
                     </a>
                   </div>
                 </div>
