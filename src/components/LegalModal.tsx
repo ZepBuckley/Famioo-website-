@@ -1,16 +1,27 @@
 import React from 'react';
-import { X, Shield, Lock, FileText, Mail, Check } from 'lucide-react';
+import { X, Shield, FileText, Mail, ExternalLink } from 'lucide-react';
 
 interface LegalModalProps {
   type: 'privacy' | 'terms' | 'contact' | null;
   onClose: () => void;
+  onOpenFullPage?: (page: 'privacy' | 'terms' | 'support') => void;
 }
 
-export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
+export const LegalModal: React.FC<LegalModalProps> = ({
+  type,
+  onClose,
+  onOpenFullPage,
+}) => {
   if (!type) return null;
 
+  const fullPageTarget: 'privacy' | 'terms' | 'support' =
+    type === 'contact' ? 'support' : type;
+
   return (
-    <div className="fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div
+      className="fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-4"
+      onClick={onClose}
+    >
       <div
         className="bg-white w-full max-w-2xl rounded-3xl p-6 sm:p-8 shadow-2xl border border-[#E5E7EB] relative max-h-[88vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
@@ -25,14 +36,14 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
             </div>
             <div>
               <h3 className="font-serif-editorial text-xl font-bold text-[#1A1A2E]">
-                {type === 'privacy' && 'Privacy Policy & Data Sanctuary'}
-                {type === 'terms' && 'Terms of Service'}
-                {type === 'contact' && 'Contact the Famioo Team'}
+                {type === 'privacy' && 'Privacy Policy'}
+                {type === 'terms' && 'Terms of Use'}
+                {type === 'contact' && 'Famioo Support'}
               </h3>
               <p className="text-xs text-stone-400">
-                {type === 'privacy' && 'Last updated: April 2024'}
-                {type === 'terms' && 'Household Agreement & Service Standard'}
-                {type === 'contact' && 'We typically respond within 2-4 hours'}
+                {type === 'privacy' && 'Last updated: 9 December 2026'}
+                {type === 'terms' && 'Last updated: 9 December 2026'}
+                {type === 'contact' && 'Account, family space & subscription help'}
               </p>
             </div>
           </div>
@@ -47,50 +58,72 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
         </div>
 
         {/* Modal Body */}
-        <div className="flex-1 overflow-y-auto py-6 space-y-4 text-sm text-[#6B7280] pr-2">
+        <div className="flex-1 overflow-y-auto py-6 space-y-4 text-sm text-[#5C574F] pr-2 leading-relaxed">
           {type === 'privacy' && (
             <div className="space-y-4">
-              <div className="p-4 rounded-xl bg-[#EBF2EC] border border-[#6B8F71]/30 text-xs text-[#5A7A61]">
-                <strong>Our Core Promise:</strong> Famioo will never sell your family data, display targeted advertisements, or use your photos to train public generative models. Your memories are solely yours.
-              </div>
-
-              <h4 className="font-bold text-[#1A1A2E] text-base">1. Zero-Advertising Model</h4>
               <p>
-                Because we charge a simple transparent monthly subscription (£5/mo for the whole household), we do not rely on ad trackers, data brokerage, or behavioral profiling.
+                Famioo is a private space for your family — your moments, plans and messages are for your family only. This policy explains, in plain words, what we collect, why we need it, and how you stay in control.
               </p>
 
-              <h4 className="font-bold text-[#1A1A2E] text-base">2. Encryption & Safe Vaulting</h4>
+              <h4 className="font-bold text-[#1A1A2E] text-base">Who we are</h4>
               <p>
-                All shared photos, calendar events, household chore records, and family chat messages are encrypted both in transit (TLS 1.3) and at rest with AES-256 standard encryption.
+                Famioo is a private family app — a shared home for one family’s moments, plans, tasks, polls and messages. The Famioo team is responsible for your data. There is no company address in this draft yet: Jade needs to add the legal entity details before this policy goes live. If anything here is unclear, write to{' '}
+                <a href="mailto:hello@famioo.app" className="text-[#2D4734] font-semibold underline">
+                  hello@famioo.app
+                </a>
+                .
               </p>
 
-              <h4 className="font-bold text-[#1A1A2E] text-base">3. Children's Data Protection</h4>
+              <h4 className="font-bold text-[#1A1A2E] text-base">What we collect</h4>
               <p>
-                We comply with stringent child safety standards (including GDPR Kids and COPPA). Accounts for younger family members are strictly managed under parental consent.
+                We collect what you give us: your name and email address, your family’s name and motto, the photos and videos you add, what you write in moments and chat, your tasks, plans and poll votes, and your app language. We also keep what the app needs to work: your subscription status and plan, whether your free trial has ended, and — once you use the app on a phone — that phone’s push token, so we can notify you. Your password is handled by Firebase and is never stored by Famioo in readable form.
               </p>
 
-              <h4 className="font-bold text-[#1A1A2E] text-base">4. Data Portability</h4>
+              <h4 className="font-bold text-[#1A1A2E] text-base">How we use it</h4>
               <p>
-                You can export your complete family archive (including all high-resolution photos and message history) at any time in standard formats.
+                We use your data only to run Famioo for your family: to show your moments, plans and messages to your family and nobody else; to send reminders you asked for; to make your Monthly Recap video; and to manage your free trial and subscription. We do not use your family’s photos or messages for advertising, and we do not train any model on them.
+              </p>
+
+              <h4 className="font-bold text-[#1A1A2E] text-base">Who we share it with</h4>
+              <p>
+                We share data only with the services that run Famioo: Google Firebase, which stores your account, your family’s data and your photos; an email provider if automatic invite emails are enabled; and RevenueCat with the Apple App Store or Google Play, which handle payment — Famioo never sees your card details. We do not sell your data, and there are no adverts in the app.
+              </p>
+
+              <h4 className="font-bold text-[#1A1A2E] text-base">Children & your rights</h4>
+              <p>
+                Famioo follows UK data protection law (UK GDPR). You can ask for a copy of your data, ask us to correct it, or ask us to delete it — write to{' '}
+                <a href="mailto:hello@famioo.app" className="text-[#2D4734] font-semibold underline">
+                  hello@famioo.app
+                </a>
+                . You can also delete your account in the app (Profile → Manage my account → Close your account).
               </p>
             </div>
           )}
 
           {type === 'terms' && (
             <div className="space-y-4">
-              <h4 className="font-bold text-[#1A1A2E] text-base">1. Household Subscriptions</h4>
               <p>
-                Each subscription covers all members of a single household. There are no per-seat or per-child surcharges.
+                These terms are the agreement between you and Famioo for using the app. They are written in plain words. If you do not agree with them, please do not use Famioo.
               </p>
 
-              <h4 className="font-bold text-[#1A1A2E] text-base">2. 14-Day Free Trial</h4>
+              <h4 className="font-bold text-[#1A1A2E] text-base">What Famioo is</h4>
               <p>
-                You may test Famioo free for 14 days. You can cancel at any time directly through the app settings before the trial concludes.
+                Famioo is a private app for one family at a time: a shared home for your moments, plans, tasks, polls and messages. It is not a public social network — nothing you post in Famioo is public, and nobody outside your family can see it.
               </p>
 
-              <h4 className="font-bold text-[#1A1A2E] text-base">3. Content Ownership</h4>
+              <h4 className="font-bold text-[#1A1A2E] text-base">Your account and family</h4>
               <p>
-                You retain 100% intellectual property ownership of all media, text, schedules, and materials uploaded to your Famioo circle.
+                A family on the Family Plan can have up to 5 people in total; on Family Plan Plus, up to 8. Do not share your account with people outside your family.
+              </p>
+
+              <h4 className="font-bold text-[#1A1A2E] text-base">Free trial and paying</h4>
+              <p>
+                Famioo starts with a 7-day free trial. After the trial, Famioo costs £5 a month on the Family Plan (up to 5 people) or £7 a month on Family Plan Plus (up to 8 people). You pay through the Apple App Store or Google Play, not through Famioo directly, and your trial and billing are managed there.
+              </p>
+
+              <h4 className="font-bold text-[#1A1A2E] text-base">Cancelling & deleting your account</h4>
+              <p>
+                You can cancel your subscription at any time in your App Store or Google Play subscription settings. You can delete your account in the app (Profile → Manage my account → Close your account). Deleting your account does not cancel your store subscription — cancel that separately.
               </p>
             </div>
           )}
@@ -98,30 +131,46 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
           {type === 'contact' && (
             <div className="space-y-4">
               <p>
-                Have questions about setting up your household or need assistance? We'd love to chat.
+                Famioo is the private family organiser app for family photos, videos, shared calendar, tasks, polls and chat.
               </p>
 
-              <div className="bg-[#FAFAF8] p-5 rounded-2xl border border-[#E5E7EB] space-y-3">
+              <div className="bg-[#FCFAF7] p-5 rounded-2xl border border-[#D8E2D8] space-y-2">
                 <div className="flex items-center gap-3 text-sm">
-                  <Mail className="w-5 h-5 text-[#6B8F71]" />
+                  <Mail className="w-5 h-5 text-[#2D4734]" />
                   <div>
-                    <div className="font-bold text-[#1A1A2E]">Direct Email</div>
-                    <a href="mailto:hello@famioo.app" className="text-[#5A7A61] font-semibold hover:underline">
-                      hello@famioo.app
-                    </a>
+                    <div className="font-bold text-[#1A1A2E]">Contact us</div>
+                    <p className="text-xs text-[#5C574F]">
+                      Email{' '}
+                      <a href="mailto:hello@famioo.app" className="text-[#2D4734] font-semibold underline">
+                        hello@famioo.app
+                      </a>{' '}
+                      and we will help with your account, family space, subscription or app question.
+                    </p>
                   </div>
                 </div>
-              </div>
-
-              <div className="p-4 rounded-xl bg-[#FAFAF8] border border-[#E5E7EB] text-xs text-stone-500">
-                Headquarters: Famioo Ltd, London, United Kingdom.
               </div>
             </div>
           )}
         </div>
 
         {/* Footer */}
-        <div className="pt-4 border-t border-[#E5E7EB] flex justify-end">
+        <div className="pt-4 border-t border-[#E5E7EB] flex items-center justify-between gap-3">
+          {onOpenFullPage ? (
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onOpenFullPage(fullPageTarget);
+              }}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2D4734] hover:text-[#5A7A61] cursor-pointer"
+            >
+              <span>Open full page</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </button>
+          ) : (
+            <div />
+          )}
+
           <button
             type="button"
             onClick={onClose}

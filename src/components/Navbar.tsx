@@ -1,16 +1,25 @@
 import React, { useState, useEffect } from 'react';
 import { User, Menu, X, Shield, Sparkles, ChevronRight } from 'lucide-react';
+import type { LegalSupportRoute } from './LegalSupportPage';
 
 interface NavbarProps {
   onJoinWaitlist: () => void;
   onOpenAuth: () => void;
   onOpenInteractiveDemo: (screenId?: string) => void;
+  isSubpage?: boolean;
+  activeRoute?: 'home' | LegalSupportRoute;
+  onNavigateHome?: (sectionId?: string) => void;
+  onNavigatePage?: (page: 'home' | LegalSupportRoute) => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   onJoinWaitlist,
   onOpenAuth,
   onOpenInteractiveDemo,
+  isSubpage = false,
+  activeRoute = 'home',
+  onNavigateHome,
+  onNavigatePage,
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -23,12 +32,34 @@ export const Navbar: React.FC<NavbarProps> = ({
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const showSolidBar = isScrolled || isSubpage;
+
+  const handleSectionLink = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    sectionId?: string
+  ) => {
+    if (isSubpage && onNavigateHome) {
+      e.preventDefault();
+      onNavigateHome(sectionId);
+    }
+  };
+
+  const handleSupportLink = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    if (onNavigatePage) {
+      e.preventDefault();
+      onNavigatePage('support');
+    }
+  };
+
   return (
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          isScrolled
-            ? 'bg-white/90 backdrop-blur-md shadow-xs py-3.5 border-b border-slate-200'
+          showSolidBar
+            ? 'bg-white/95 backdrop-blur-md shadow-xs py-3.5 border-b border-slate-200'
             : 'bg-transparent py-5'
         }`}
       >
@@ -36,13 +67,14 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="flex items-center justify-between">
             {/* Logo */}
             <a
-              href="#"
+              href={isSubpage ? '/' : '#'}
+              onClick={(e) => handleSectionLink(e)}
               className="flex items-center gap-2 group cursor-pointer"
               id="navbar-logo"
             >
               <span
                 className={`font-serif-editorial text-2xl sm:text-3xl font-bold tracking-tight transition-colors ${
-                  isScrolled
+                  showSolidBar
                     ? 'text-[#6B8F71] group-hover:text-[#5A7A61]'
                     : 'text-white group-hover:text-white/90 drop-shadow-sm'
                 }`}
@@ -53,11 +85,12 @@ export const Navbar: React.FC<NavbarProps> = ({
             </a>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden md:flex items-center gap-8">
+            <nav className="hidden md:flex items-center gap-6 lg:gap-8">
               <a
-                href="#about"
-                className={`text-sm font-medium transition-colors ${
-                  isScrolled
+                href="/#about"
+                onClick={(e) => handleSectionLink(e, 'about')}
+                className={`text-sm font-medium whitespace-nowrap transition-colors ${
+                  showSolidBar
                     ? 'text-[#6B7280] hover:text-[#1A1A2E]'
                     : 'text-white/85 hover:text-white drop-shadow-xs'
                 }`}
@@ -66,9 +99,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                 About
               </a>
               <a
-                href="#features"
-                className={`text-sm font-medium transition-colors ${
-                  isScrolled
+                href="/#features"
+                onClick={(e) => handleSectionLink(e, 'features')}
+                className={`text-sm font-medium whitespace-nowrap transition-colors ${
+                  showSolidBar
                     ? 'text-[#6B7280] hover:text-[#1A1A2E]'
                     : 'text-white/85 hover:text-white drop-shadow-xs'
                 }`}
@@ -77,9 +111,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                 Features
               </a>
               <a
-                href="#screens"
-                className={`text-sm font-medium transition-colors flex items-center gap-1.5 ${
-                  isScrolled
+                href="/#screens"
+                onClick={(e) => handleSectionLink(e, 'screens')}
+                className={`text-sm font-medium whitespace-nowrap transition-colors flex items-center gap-1.5 ${
+                  showSolidBar
                     ? 'text-[#6B7280] hover:text-[#1A1A2E]'
                     : 'text-white/85 hover:text-white drop-shadow-xs'
                 }`}
@@ -88,7 +123,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 App Preview
                 <span
                   className={`text-[10px] uppercase font-semibold px-2 py-0.5 rounded-full border ${
-                    isScrolled
+                    showSolidBar
                       ? 'bg-[#EBF2EC] text-[#5A7A61] border-[#6B8F71]/30'
                       : 'bg-[#6B8F71]/30 text-white border-white/20'
                   }`}
@@ -97,9 +132,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </span>
               </a>
               <a
-                href="#how-it-works"
-                className={`text-sm font-medium transition-colors ${
-                  isScrolled
+                href="/#how-it-works"
+                onClick={(e) => handleSectionLink(e, 'how-it-works')}
+                className={`text-sm font-medium whitespace-nowrap transition-colors ${
+                  showSolidBar
                     ? 'text-[#6B7280] hover:text-[#1A1A2E]'
                     : 'text-white/85 hover:text-white drop-shadow-xs'
                 }`}
@@ -108,15 +144,30 @@ export const Navbar: React.FC<NavbarProps> = ({
                 How It Works
               </a>
               <a
-                href="#pricing"
-                className={`text-sm font-medium transition-colors ${
-                  isScrolled
+                href="/#pricing"
+                onClick={(e) => handleSectionLink(e, 'pricing')}
+                className={`text-sm font-medium whitespace-nowrap transition-colors ${
+                  showSolidBar
                     ? 'text-[#6B7280] hover:text-[#1A1A2E]'
                     : 'text-white/85 hover:text-white drop-shadow-xs'
                 }`}
                 id="nav-link-pricing"
               >
                 Pricing
+              </a>
+              <a
+                href="/support"
+                onClick={handleSupportLink}
+                className={`text-sm font-medium whitespace-nowrap transition-colors ${
+                  activeRoute === 'support'
+                    ? 'text-[#2D4734] font-semibold'
+                    : showSolidBar
+                    ? 'text-[#6B7280] hover:text-[#1A1A2E]'
+                    : 'text-white/85 hover:text-white drop-shadow-xs'
+                }`}
+                id="nav-link-support"
+              >
+                Support
               </a>
             </nav>
 
@@ -126,7 +177,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 type="button"
                 onClick={onJoinWaitlist}
                 className={`hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full text-sm font-semibold active:scale-[0.98] transition-all shadow-xs cursor-pointer ${
-                  isScrolled
+                  showSolidBar
                     ? 'text-white bg-[#6B8F71] hover:bg-[#5A7A61]'
                     : 'text-white bg-[#6B8F71] hover:bg-[#5A7A61] shadow-md'
                 }`}
@@ -139,7 +190,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 type="button"
                 onClick={onOpenAuth}
                 className={`w-10 h-10 rounded-full border flex items-center justify-center transition-colors cursor-pointer shadow-2xs ${
-                  isScrolled
+                  showSolidBar
                     ? 'border-[#E5E7EB] bg-white text-[#1A1A2E] hover:bg-stone-50 hover:border-stone-300'
                     : 'border-white/20 bg-black/30 backdrop-blur-xs text-white hover:bg-black/50'
                 }`}
@@ -155,7 +206,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 className={`md:hidden p-2 rounded-lg transition-colors cursor-pointer ${
-                  isScrolled
+                  showSolidBar
                     ? 'text-[#1A1A2E] hover:bg-stone-100'
                     : 'text-white hover:bg-white/10'
                 }`}
@@ -197,24 +248,33 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <nav className="flex flex-col space-y-4">
               <a
-                href="#about"
-                onClick={() => setMobileMenuOpen(false)}
+                href="/#about"
+                onClick={(e) => {
+                  setMobileMenuOpen(false);
+                  handleSectionLink(e, 'about');
+                }}
                 className="text-lg font-medium text-[#1A1A2E] py-2 border-b border-stone-100 flex items-center justify-between"
               >
                 About
                 <ChevronRight className="w-4 h-4 text-stone-400" />
               </a>
               <a
-                href="#features"
-                onClick={() => setMobileMenuOpen(false)}
+                href="/#features"
+                onClick={(e) => {
+                  setMobileMenuOpen(false);
+                  handleSectionLink(e, 'features');
+                }}
                 className="text-lg font-medium text-[#1A1A2E] py-2 border-b border-stone-100 flex items-center justify-between"
               >
                 Features
                 <ChevronRight className="w-4 h-4 text-stone-400" />
               </a>
               <a
-                href="#screens"
-                onClick={() => setMobileMenuOpen(false)}
+                href="/#screens"
+                onClick={(e) => {
+                  setMobileMenuOpen(false);
+                  handleSectionLink(e, 'screens');
+                }}
                 className="text-lg font-medium text-[#1A1A2E] py-2 border-b border-stone-100 flex items-center justify-between"
               >
                 <span>
@@ -223,19 +283,36 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <ChevronRight className="w-4 h-4 text-stone-400" />
               </a>
               <a
-                href="#how-it-works"
-                onClick={() => setMobileMenuOpen(false)}
+                href="/#how-it-works"
+                onClick={(e) => {
+                  setMobileMenuOpen(false);
+                  handleSectionLink(e, 'how-it-works');
+                }}
                 className="text-lg font-medium text-[#1A1A2E] py-2 border-b border-stone-100 flex items-center justify-between"
               >
                 How It Works
                 <ChevronRight className="w-4 h-4 text-stone-400" />
               </a>
               <a
-                href="#pricing"
-                onClick={() => setMobileMenuOpen(false)}
+                href="/#pricing"
+                onClick={(e) => {
+                  setMobileMenuOpen(false);
+                  handleSectionLink(e, 'pricing');
+                }}
                 className="text-lg font-medium text-[#1A1A2E] py-2 border-b border-stone-100 flex items-center justify-between"
               >
                 Pricing
+                <ChevronRight className="w-4 h-4 text-stone-400" />
+              </a>
+              <a
+                href="/support"
+                onClick={(e) => {
+                  setMobileMenuOpen(false);
+                  handleSupportLink(e);
+                }}
+                className="text-lg font-medium text-[#1A1A2E] py-2 border-b border-stone-100 flex items-center justify-between"
+              >
+                Support
                 <ChevronRight className="w-4 h-4 text-stone-400" />
               </a>
             </nav>

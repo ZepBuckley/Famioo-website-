@@ -36,7 +36,7 @@ export const Pricing: React.FC<PricingProps> = ({ onStartTrial }) => {
           <span className="italic text-[#1A1A2E] font-normal underline decoration-[#6B8F71]/40 underline-offset-8">pricing</span>
         </h2>
         <p className="text-base sm:text-lg text-[#6B7280]">
-          Start free with the essentials, upgrade when you're ready.
+          Because family life is worth making easier.
         </p>
 
         {/* Currency Switcher */}

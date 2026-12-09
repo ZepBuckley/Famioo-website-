@@ -1,20 +1,29 @@
 import React from 'react';
-import { ArrowUp, Mail, Shield, Heart } from 'lucide-react';
+import { ArrowUp, Mail } from 'lucide-react';
+import type { LegalSupportRoute } from './LegalSupportPage';
 
 interface FooterProps {
-  onOpenLegal: (type: 'privacy' | 'terms' | 'contact') => void;
+  onNavigatePage: (page: 'home' | LegalSupportRoute) => void;
+  onNavigateHomeSection: (sectionId: string) => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
+export const Footer: React.FC<FooterProps> = ({
+  onNavigatePage,
+  onNavigateHomeSection,
+}) => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+  const handlePageLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    page: LegalSupportRoute
+  ) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
     }
+    e.preventDefault();
+    onNavigatePage(page);
   };
 
   return (
@@ -23,12 +32,22 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-[#E5E7EB]">
           {/* Brand Col */}
           <div className="md:col-span-2 space-y-4">
-            <div className="flex items-center gap-2">
+            <a
+              href="/"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                  return;
+                }
+                e.preventDefault();
+                onNavigatePage('home');
+              }}
+              className="inline-flex items-center gap-2"
+            >
               <span className="font-serif-editorial text-2xl font-bold text-[#1A1A2E]">
                 Famioo
               </span>
               <span className="w-2 h-2 rounded-full bg-[#6B8F71]"></span>
-            </div>
+            </a>
             <p className="text-sm text-[#6B7280] max-w-sm leading-relaxed">
               Your family's private digital home. A calm sanctuary for modern households, crafted for harmony and connection.
             </p>
@@ -46,7 +65,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
               <li>
                 <button
                   type="button"
-                  onClick={() => scrollToSection('features')}
+                  onClick={() => onNavigateHomeSection('features')}
                   className="hover:text-[#6B8F71] transition-colors cursor-pointer text-left"
                 >
                   Features
@@ -55,7 +74,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
               <li>
                 <button
                   type="button"
-                  onClick={() => scrollToSection('how-it-works')}
+                  onClick={() => onNavigateHomeSection('how-it-works')}
                   className="hover:text-[#6B8F71] transition-colors cursor-pointer text-left"
                 >
                   How it works
@@ -64,7 +83,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
               <li>
                 <button
                   type="button"
-                  onClick={() => scrollToSection('pricing')}
+                  onClick={() => onNavigateHomeSection('pricing')}
                   className="hover:text-[#6B8F71] transition-colors cursor-pointer text-left"
                 >
                   Pricing
@@ -73,7 +92,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
               <li>
                 <button
                   type="button"
-                  onClick={() => scrollToSection('waitlist')}
+                  onClick={() => onNavigateHomeSection('waitlist')}
                   className="hover:text-[#6B8F71] transition-colors cursor-pointer text-left"
                 >
                   Waitlist
@@ -82,38 +101,38 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
             </ul>
           </div>
 
-          {/* Legal & Contact */}
+          {/* Legal & Support */}
           <div className="space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-[#1A1A2E]">
               Legal & Support
             </h4>
             <ul className="space-y-2 text-sm">
               <li>
-                <button
-                  type="button"
-                  onClick={() => onOpenLegal('privacy')}
-                  className="hover:text-[#6B8F71] transition-colors cursor-pointer text-left"
+                <a
+                  href="/privacy"
+                  onClick={(e) => handlePageLinkClick(e, 'privacy')}
+                  className="hover:text-[#6B8F71] transition-colors cursor-pointer inline-block"
                 >
                   Privacy Policy
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onOpenLegal('terms')}
-                  className="hover:text-[#6B8F71] transition-colors cursor-pointer text-left"
+                <a
+                  href="/terms"
+                  onClick={(e) => handlePageLinkClick(e, 'terms')}
+                  className="hover:text-[#6B8F71] transition-colors cursor-pointer inline-block"
                 >
-                  Terms of Service
-                </button>
+                  Terms of Use
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onOpenLegal('contact')}
-                  className="hover:text-[#6B8F71] transition-colors cursor-pointer text-left"
+                <a
+                  href="/support"
+                  onClick={(e) => handlePageLinkClick(e, 'support')}
+                  className="hover:text-[#6B8F71] transition-colors cursor-pointer inline-block"
                 >
-                  Security & Contact
-                </button>
+                  Support
+                </a>
               </li>
             </ul>
             <div className="pt-2">
@@ -131,7 +150,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
         {/* Bottom bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-400">
           <div className="flex items-center gap-2">
-            <span>Private by design · No ads · GDPR compliant</span>
+            <span>Private by design · No ads · UK GDPR compliant</span>
           </div>
 
           <button
