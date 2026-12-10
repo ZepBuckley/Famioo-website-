@@ -104,7 +104,7 @@ export const LegalSupportPage: React.FC<LegalSupportPageProps> = ({
                 Who we are
               </h2>
               <p className="mb-4">
-                Famioo is a private family app — a shared home for one family’s moments, plans, tasks, polls and messages. The Famioo team is responsible for your data. There is no company address in this draft yet: Jade needs to add the legal entity details before this policy goes live. If anything here is unclear, write to <EmailLink />.
+                Famioo is a private family app — a shared home for one family’s moments, plans, tasks, polls and messages. The Famioo team is responsible for your data. Famioo is operated by [YOUR FULL LEGAL NAME], [YOUR ADDRESS]. If anything here is unclear, write to <EmailLink />.
               </p>
 
               <h2 className="font-serif-editorial text-2xl font-bold text-[#1A1A2E] mt-9 mb-3">

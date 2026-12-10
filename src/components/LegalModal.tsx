@@ -67,7 +67,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
 
               <h4 className="font-bold text-[#1A1A2E] text-base">Who we are</h4>
               <p>
-                Famioo is a private family app — a shared home for one family’s moments, plans, tasks, polls and messages. The Famioo team is responsible for your data. There is no company address in this draft yet: Jade needs to add the legal entity details before this policy goes live. If anything here is unclear, write to{' '}
+                Famioo is a private family app — a shared home for one family’s moments, plans, tasks, polls and messages. The Famioo team is responsible for your data. Famioo is operated by [YOUR FULL LEGAL NAME], [YOUR ADDRESS]. If anything here is unclear, write to{' '}
                 <a href="mailto:hello@famioo.app" className="text-[#2D4734] font-semibold underline">
                   hello@famioo.app
                 </a>
