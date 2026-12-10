@@ -41,7 +41,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                 {type === 'contact' && 'Famioo Support'}
               </h3>
               <p className="text-xs text-stone-400">
-                {type === 'privacy' && 'Last updated: 9 December 2026'}
+                {type === 'privacy' && 'Last updated: 10 December 2026'}
                 {type === 'terms' && 'Last updated: 9 December 2026'}
                 {type === 'contact' && 'Account, family space & subscription help'}
               </p>
@@ -76,7 +76,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
 
               <h4 className="font-bold text-[#1A1A2E] text-base">What we collect</h4>
               <p>
-                We collect what you give us: your name and email address, your family’s name and motto, the photos and videos you add, what you write in moments and chat, your tasks, plans and poll votes, and your app language. We also keep what the app needs to work: your subscription status and plan, whether your free trial has ended, and — once you use the app on a phone — that phone’s push token, so we can notify you. Your password is handled by Firebase and is never stored by Famioo in readable form.
+                We collect what you give us: your name and email address, your family’s name and motto, the photos and videos you add, what you write in moments and chat, your tasks, plans and poll votes, and your app language. We also keep what the app needs to work: your subscription status and plan, whether your free trial has ended, and — once you use the app on a phone — that phone’s push token, so we can notify you. Your password is handled by Firebase and is never stored by Famioo in readable form. If the app crashes or a feature fails, we receive an error report — what went wrong, the app version, device model and operating system — so we can fix it. Error reports do not include your photos, messages, name or email address.
               </p>
 
               <h4 className="font-bold text-[#1A1A2E] text-base">How we use it</h4>
@@ -86,7 +86,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
 
               <h4 className="font-bold text-[#1A1A2E] text-base">Who we share it with</h4>
               <p>
-                We share data only with the services that run Famioo: Google Firebase, which stores your account, your family’s data and your photos; an email provider if automatic invite emails are enabled; and RevenueCat with the Apple App Store or Google Play, which handle payment — Famioo never sees your card details. We do not sell your data, and there are no adverts in the app.
+                We share data only with the services that run Famioo: Google Firebase, which stores your account, your family’s data and your photos; an email provider if automatic invite emails are enabled; RevenueCat with the Apple App Store or Google Play, which handle payment — Famioo never sees your card details; and Sentry, which receives crash and error reports only. We do not sell your data, and there are no adverts in the app.
               </p>
 
               <h4 className="font-bold text-[#1A1A2E] text-base">Children & your rights</h4>

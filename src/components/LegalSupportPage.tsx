@@ -95,7 +95,7 @@ export const LegalSupportPage: React.FC<LegalSupportPageProps> = ({
               <h1 className="font-serif-editorial text-4xl sm:text-[44px] leading-[1.1] font-normal text-[#1A1A2E] mb-4">
                 Privacy Policy
               </h1>
-              <p className="text-[#5C574F] mb-6">Last updated: 9 December 2026</p>
+              <p className="text-[#5C574F] mb-6">Last updated: 10 December 2026</p>
               <p className="mb-6">
                 Famioo is a private space for your family — your moments, plans and messages are for your family only. This policy explains, in plain words, what we collect, why we need it, and how you stay in control.
               </p>
@@ -111,7 +111,7 @@ export const LegalSupportPage: React.FC<LegalSupportPageProps> = ({
                 What we collect
               </h2>
               <p className="mb-4">
-                We collect what you give us: your name and email address, your family’s name and motto, the photos and videos you add, what you write in moments and chat, your tasks, plans and poll votes, and your app language. We also keep what the app needs to work: your subscription status and plan, whether your free trial has ended, and — once you use the app on a phone — that phone’s push token, so we can notify you. Your password is handled by Firebase and is never stored by Famioo in readable form.
+                We collect what you give us: your name and email address, your family’s name and motto, the photos and videos you add, what you write in moments and chat, your tasks, plans and poll votes, and your app language. We also keep what the app needs to work: your subscription status and plan, whether your free trial has ended, and — once you use the app on a phone — that phone’s push token, so we can notify you. Your password is handled by Firebase and is never stored by Famioo in readable form. If the app crashes or a feature fails, we receive an error report — what went wrong, the app version, device model and operating system — so we can fix it. Error reports do not include your photos, messages, name or email address.
               </p>
 
               <h2 className="font-serif-editorial text-2xl font-bold text-[#1A1A2E] mt-9 mb-3">
@@ -125,7 +125,7 @@ export const LegalSupportPage: React.FC<LegalSupportPageProps> = ({
                 Who we share it with
               </h2>
               <p className="mb-4">
-                We share data only with the services that run Famioo: Google Firebase, which stores your account, your family’s data and your photos; an email provider if automatic invite emails are enabled; and RevenueCat with the Apple App Store or Google Play, which handle payment — Famioo never sees your card details. We do not sell your data, and there are no adverts in the app. Your family’s content is visible to members of your family by design. Media is fetched only for signed-in family members; if a member downloads and shares a file outside the family, that copy is outside Famioo’s control.
+                We share data only with the services that run Famioo: Google Firebase, which stores your account, your family’s data and your photos; an email provider if automatic invite emails are enabled; RevenueCat with the Apple App Store or Google Play, which handle payment — Famioo never sees your card details; and Sentry, which receives crash and error reports only. We do not sell your data, and there are no adverts in the app. Your family’s content is visible to members of your family by design. Media is fetched only for signed-in family members; if a member downloads and shares a file outside the family, that copy is outside Famioo’s control.
               </p>
 
               <h2 className="font-serif-editorial text-2xl font-bold text-[#1A1A2E] mt-9 mb-3">
