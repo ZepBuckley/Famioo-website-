@@ -1,14 +1,83 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en-GB" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Famioo - Family Sanctuary</title>
-    <meta name="description" content="Your family's private digital home to organise everyday life, share memories, and stay connected in one calm space." />
-    <meta property="og:title" content="Famioo - Family Sanctuary" />
-    <meta property="og:description" content="Your family's private digital home to organise everyday life, share memories, and stay connected in one calm space." />
+    <title>Famioo — Private Family Social &amp; Organiser App for iPhone</title>
+    <meta
+      name="description"
+      content="Famioo is your family’s private social home — a private social and organiser app for iPhone where families share photos, plans, tasks, polls, chat and memories in one place."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://famioo.app/" />
+
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Famioo" />
+    <meta property="og:title" content="Famioo — Private Family Social &amp; Organiser App for iPhone" />
+    <meta
+      property="og:description"
+      content="Famioo is your family’s private social home — a private social and organiser app for iPhone where families share photos, plans, tasks, polls, chat and memories in one place."
+    />
+    <meta property="og:url" content="https://famioo.app/" />
+    <meta property="og:image" content="https://famioo.app/og-image.jpg" />
+    <meta property="og:image:alt" content="Famioo — Private Family Social &amp; Organiser App" />
+
+    <!-- Twitter / X Cards -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Famioo — Private Family Social &amp; Organiser App for iPhone" />
+    <meta
+      name="twitter:description"
+      content="Famioo is your family’s private social home — a private social and organiser app for iPhone where families share photos, plans, tasks, polls, chat and memories in one place."
+    />
+    <meta name="twitter:image" content="https://famioo.app/og-image.jpg" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json" data-famioo-base-schema="true">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "Famioo",
+            "url": "https://famioo.app",
+            "email": "hello@famioo.app",
+            "logo": "https://famioo.app/og-image.jpg",
+            "sameAs": []
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Famioo",
+            "applicationCategory": "LifestyleApplication",
+            "operatingSystem": "iOS",
+            "url": "https://famioo.app/",
+            "description": "Famioo is your family’s private social home — a private social and organiser app for iPhone where families share photos, plans, tasks, polls, chat and memories in one place.",
+            "sameAs": [],
+            "offers": [
+              {
+                "@type": "Offer",
+                "name": "Family Plan",
+                "description": "Family Plan — £5/month, up to 5 people total including the organiser. 7-day free trial starts in the app.",
+                "price": "5.00",
+                "priceCurrency": "GBP",
+                "availability": "https://schema.org/PreOrder",
+                "url": "https://famioo.app/pricing"
+              },
+              {
+                "@type": "Offer",
+                "name": "Family Plan Plus",
+                "description": "Family Plan Plus — £7/month, up to 8 people total including the organiser. 7-day free trial starts in the app.",
+                "price": "7.00",
+                "priceCurrency": "GBP",
+                "availability": "https://schema.org/PreOrder",
+                "url": "https://famioo.app/pricing"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,500;1,9..144,600&family=Inter:wght@300;400;500;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet">
@@ -18,4 +87,3 @@
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

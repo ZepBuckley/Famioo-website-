@@ -41,8 +41,8 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                 {type === 'contact' && 'Famioo Support'}
               </h3>
               <p className="text-xs text-stone-400">
-                {type === 'privacy' && 'Last updated: 10 December 2026'}
-                {type === 'terms' && 'Last updated: 9 December 2026'}
+                {type === 'privacy' && 'Last updated: 12 December 2026'}
+                {type === 'terms' && 'Last updated: 12 December 2026'}
                 {type === 'contact' && 'Account, family space & subscription help'}
               </p>
             </div>
@@ -85,12 +85,12 @@ export const LegalModal: React.FC<LegalModalProps> = ({
 
               <h4 className="font-bold text-[#1A1A2E] text-base">How we use it</h4>
               <p>
-                We use your data only to run Famioo for your family: to show your moments, plans and messages to your family and nobody else; to send reminders you asked for; to make your Monthly Recap video; and to manage your free trial and subscription. We do not use your family’s photos or messages for advertising, and we do not train any model on them.
+                We use your data only to run Famioo for your family: to show your moments, plans and messages to your family and nobody else; to send reminders you asked for; to make your Monthly Recap video; and to manage your 7-day free trial and subscription (Family Plan £5/month up to 5 people, or Family Plan Plus £7/month up to 8 people). The 7-day free trial starts in-app, one organiser pays, and subscriptions auto-renew unless cancelled in App Store settings. We do not use your family’s photos or messages for advertising, and we do not train any model on them.
               </p>
 
               <h4 className="font-bold text-[#1A1A2E] text-base">Who we share it with</h4>
               <p>
-                We share data only with the services that run Famioo: Google Firebase, which stores your account, your family’s data and your photos; an email provider if automatic invite emails are enabled; RevenueCat with the Apple App Store or Google Play, which handle payment — Famioo never sees your card details; and Sentry, which receives crash and error reports only. We do not sell your data, and there are no adverts in the app.
+                We share data only with the services that run Famioo: Google Firebase, which stores your account, your family’s data and your photos; an email provider if automatic invite emails are enabled; RevenueCat with the Apple App Store, which handles payment — Famioo never sees your card details; and Sentry, which receives crash and error reports only. We do not sell your data, and there are no adverts in the app.
               </p>
 
               <h4 className="font-bold text-[#1A1A2E] text-base">Children & your rights</h4>
@@ -112,22 +112,22 @@ export const LegalModal: React.FC<LegalModalProps> = ({
 
               <h4 className="font-bold text-[#1A1A2E] text-base">What Famioo is</h4>
               <p>
-                Famioo is a private app for one family at a time: a shared home for your moments, plans, tasks, polls and messages. It is not a public social network — nothing you post in Famioo is public, and nobody outside your family can see it.
+                Famioo is a private iPhone/iOS app for one family at a time: a shared home for your moments, plans, tasks, polls and messages. It is available via the Apple App Store (Android is not yet available).
               </p>
 
               <h4 className="font-bold text-[#1A1A2E] text-base">Your account and family</h4>
               <p>
-                A family on the Family Plan can have up to 5 people in total; on Family Plan Plus, up to 8. Do not share your account with people outside your family.
+                Accounts are created and accessed in the iPhone app only. One organiser pays for the family subscription and invited members do not each need to subscribe. A family on the Family Plan can have up to 5 people in total (including the organiser); on Family Plan Plus, up to 8 people in total (including the organiser). Do not share your account with people outside your family.
               </p>
 
               <h4 className="font-bold text-[#1A1A2E] text-base">Free trial and paying</h4>
               <p>
-                Famioo starts with a 7-day free trial. After the trial, Famioo costs £5 a month on the Family Plan (up to 5 people) or £7 a month on Family Plan Plus (up to 8 people). You pay through the Apple App Store or Google Play, not through Famioo directly, and your trial and billing are managed there.
+                The 7-day free trial starts in-app. One organiser pays: after the trial, Famioo costs £5 a month on the Family Plan (up to 5 people) or £7 a month on Family Plan Plus (up to 8 people). Prices may vary by App Store territory. You pay through the Apple App Store, and your subscription auto-renews unless cancelled in App Store settings.
               </p>
 
               <h4 className="font-bold text-[#1A1A2E] text-base">Cancelling & deleting your account</h4>
               <p>
-                You can cancel your subscription at any time in your App Store or Google Play subscription settings. You can delete your account in the app (Profile → Manage my account → Close your account). Deleting your account does not cancel your store subscription — cancel that separately.
+                You can cancel your subscription at any time in your Apple App Store subscription settings. You can delete your account in the app (Profile → Manage my account → Close your account). Deleting your account does not cancel your App Store subscription — cancel that separately.
               </p>
             </div>
           )}
@@ -135,7 +135,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
           {type === 'contact' && (
             <div className="space-y-4">
               <p>
-                Famioo is the private family organiser app for family photos, videos, shared calendar, tasks, polls and chat.
+                Famioo is the private iPhone family organiser app for family photos, videos, shared calendar, tasks, polls and chat.
               </p>
 
               <div className="bg-[#FCFAF7] p-5 rounded-2xl border border-[#D8E2D8] space-y-2">

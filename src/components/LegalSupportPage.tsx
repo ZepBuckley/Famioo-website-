@@ -1,11 +1,12 @@
 import React from 'react';
-import { ArrowLeft, Mail, Shield, FileText, HelpCircle } from 'lucide-react';
+import { ArrowLeft, Mail, Shield, FileText, HelpCircle, CreditCard } from 'lucide-react';
+import type { AppPageRoute } from './PricingPage';
 
 export type LegalSupportRoute = 'privacy' | 'terms' | 'support';
 
 interface LegalSupportPageProps {
   page: LegalSupportRoute;
-  onNavigate: (route: 'home' | LegalSupportRoute) => void;
+  onNavigate: (route: AppPageRoute) => void;
 }
 
 const EmailLink: React.FC = () => (
@@ -23,7 +24,7 @@ export const LegalSupportPage: React.FC<LegalSupportPageProps> = ({
 }) => {
   const handleLinkClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
-    target: 'home' | LegalSupportRoute
+    target: AppPageRoute
   ) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
       return;
@@ -46,7 +47,23 @@ export const LegalSupportPage: React.FC<LegalSupportPageProps> = ({
             <span>Back to Famioo</span>
           </a>
 
-          <nav aria-label="Legal and support pages" className="flex items-center gap-2 flex-wrap">
+          <nav aria-label="Related Famioo pages" className="flex items-center gap-2 flex-wrap">
+            <a
+              href="/pricing"
+              onClick={(e) => handleLinkClick(e, 'pricing')}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors bg-[#FCFAF7] text-[#2D4734] border-[#D8E2D8] hover:bg-white"
+            >
+              <CreditCard className="w-3.5 h-3.5" />
+              <span>Pricing</span>
+            </a>
+            <a
+              href="/faq"
+              onClick={(e) => handleLinkClick(e, 'faq')}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors bg-[#FCFAF7] text-[#2D4734] border-[#D8E2D8] hover:bg-white"
+            >
+              <HelpCircle className="w-3.5 h-3.5" />
+              <span>FAQ</span>
+            </a>
             <a
               href="/privacy"
               onClick={(e) => handleLinkClick(e, 'privacy')}
@@ -95,7 +112,7 @@ export const LegalSupportPage: React.FC<LegalSupportPageProps> = ({
               <h1 className="font-serif-editorial text-4xl sm:text-[44px] leading-[1.1] font-normal text-[#1A1A2E] mb-4">
                 Privacy Policy
               </h1>
-              <p className="text-[#5C574F] mb-6">Last updated: 10 December 2026</p>
+              <p className="text-[#5C574F] mb-6">Last updated: 12 December 2026</p>
               <p className="mb-6">
                 Famioo is a private space for your family — your moments, plans and messages are for your family only. This policy explains, in plain words, what we collect, why we need it, and how you stay in control.
               </p>
@@ -118,14 +135,14 @@ export const LegalSupportPage: React.FC<LegalSupportPageProps> = ({
                 How we use it
               </h2>
               <p className="mb-4">
-                We use your data only to run Famioo for your family: to show your moments, plans and messages to your family and nobody else; to send reminders you asked for; to make your Monthly Recap video; and to manage your free trial and subscription. We do not use your family’s photos or messages for advertising, and we do not train any model on them.
+                We use your data only to run Famioo for your family: to show your moments, plans and messages to your family and nobody else; to send reminders you asked for; to make your Monthly Recap video; and to manage your 7-day free trial and subscription (Family Plan at £5/month for up to 5 people, or Family Plan Plus at £7/month for up to 8 people). The 7-day free trial starts in-app, one organiser pays for the family, and subscriptions auto-renew unless cancelled in Apple App Store settings. We do not use your family’s photos or messages for advertising, and we do not train any model on them.
               </p>
 
               <h2 className="font-serif-editorial text-2xl font-bold text-[#1A1A2E] mt-9 mb-3">
                 Who we share it with
               </h2>
               <p className="mb-4">
-                We share data only with the services that run Famioo: Google Firebase, which stores your account, your family’s data and your photos; an email provider if automatic invite emails are enabled; RevenueCat with the Apple App Store or Google Play, which handle payment — Famioo never sees your card details; and Sentry, which receives crash and error reports only. We do not sell your data, and there are no adverts in the app. Your family’s content is visible to members of your family by design. Media is fetched only for signed-in family members; if a member downloads and shares a file outside the family, that copy is outside Famioo’s control.
+                We share data only with the services that run Famioo: Google Firebase, which stores your account, your family’s data and your photos; an email provider if automatic invite emails are enabled; RevenueCat with the Apple App Store, which handles payment — Famioo never sees your card details; and Sentry, which receives crash and error reports only. Famioo is currently available on iPhone/iOS through the Apple App Store. We do not sell your data, and there are no adverts in the app. Your family’s content is visible to members of your family by design. Media is fetched only for signed-in family members; if a member downloads and shares a file outside the family, that copy is outside Famioo’s control.
               </p>
 
               <h2 className="font-serif-editorial text-2xl font-bold text-[#1A1A2E] mt-9 mb-3">
@@ -150,7 +167,15 @@ export const LegalSupportPage: React.FC<LegalSupportPageProps> = ({
               </p>
 
               <p className="text-[#5C574F] pt-6 border-t border-[#D8E2D8]">
-                Questions? Email <EmailLink />.
+                Questions? Email <EmailLink /> or read our{' '}
+                <a
+                  href="/faq"
+                  onClick={(e) => handleLinkClick(e, 'faq')}
+                  className="text-[#2D4734] underline underline-offset-2 hover:text-[#5A7A61] font-medium"
+                >
+                  Famioo FAQ
+                </a>
+                .
               </p>
             </>
           )}
@@ -160,7 +185,7 @@ export const LegalSupportPage: React.FC<LegalSupportPageProps> = ({
               <h1 className="font-serif-editorial text-4xl sm:text-[44px] leading-[1.1] font-normal text-[#1A1A2E] mb-4">
                 Terms of Use
               </h1>
-              <p className="text-[#5C574F] mb-6">Last updated: 9 December 2026</p>
+              <p className="text-[#5C574F] mb-6">Last updated: 12 December 2026</p>
               <p className="mb-6">
                 These terms are the agreement between you and Famioo for using the app. They are written in plain words. If you do not agree with them, please do not use Famioo.
               </p>
@@ -169,28 +194,28 @@ export const LegalSupportPage: React.FC<LegalSupportPageProps> = ({
                 What Famioo is
               </h2>
               <p className="mb-4">
-                Famioo is a private app for one family at a time: a shared home for your moments, plans, tasks, polls and messages. It is not a public social network — nothing you post in Famioo is public, and nobody outside your family can see it.
+                Famioo is a private iPhone/iOS app for one family at a time: a shared home for your moments, plans, tasks, polls and messages. It is not a public social network — nothing you post in Famioo is public, and nobody outside your family can see it. Famioo is available via the Apple App Store (Android is not yet available).
               </p>
 
               <h2 className="font-serif-editorial text-2xl font-bold text-[#1A1A2E] mt-9 mb-3">
                 Your account and family
               </h2>
               <p className="mb-4">
-                You need an account to use Famioo, and you are responsible for keeping your password safe. The person who creates a family is its creator: they can invite members and manage the subscription. A family on the Family Plan can have up to 5 people in total; on Family Plan Plus, up to 8. Do not share your account with people outside your family.
+                Famioo accounts are created and accessed in the iPhone app only, and you are responsible for keeping your password safe. The person who creates a family is its organiser: they can invite members and pay for the subscription — invited family members do not each need to subscribe. A family on the Family Plan can have up to 5 people in total (including the organiser); on Family Plan Plus, up to 8 people in total (including the organiser). Do not share your account with people outside your family.
               </p>
 
               <h2 className="font-serif-editorial text-2xl font-bold text-[#1A1A2E] mt-9 mb-3">
                 Free trial and paying
               </h2>
               <p className="mb-4">
-                Famioo starts with a 7-day free trial. After the trial, Famioo costs £5 a month on the Family Plan (up to 5 people) or £7 a month on Family Plan Plus (up to 8 people). You pay through the Apple App Store or Google Play, not through Famioo directly, and your trial and billing are managed there. Prices may change in future; if they do, we will tell you before the new price applies.
+                Famioo’s 7-day free trial starts in-app. One organiser pays for the family: after the trial, Famioo costs £5 a month on the Family Plan (up to 5 people total, including the organiser) or £7 a month on Family Plan Plus (up to 8 people total, including the organiser). Prices may vary by App Store territory. You pay through the Apple App Store, not through Famioo directly, and your trial and billing are managed there. Your subscription auto-renews unless cancelled in App Store settings. Prices may change in future; if they do, we will tell you before the new price applies.
               </p>
 
               <h2 className="font-serif-editorial text-2xl font-bold text-[#1A1A2E] mt-9 mb-3">
                 Cancelling
               </h2>
               <p className="mb-4">
-                You can cancel your subscription at any time in your App Store or Google Play subscription settings — Famioo cannot cancel it for you, because the store holds the payment. You keep access until the end of the period you have already paid for. Cancelling does not delete your account or your family’s data; deleting your account does (see below).
+                You can cancel your subscription at any time in your Apple App Store subscription settings — Famioo cannot cancel it for you, because Apple holds the payment. Subscriptions auto-renew unless cancelled in App Store settings. You keep access until the end of the period you have already paid for. Cancelling does not delete your account or your family’s data; deleting your account does (see below).
               </p>
 
               <h2 className="font-serif-editorial text-2xl font-bold text-[#1A1A2E] mt-9 mb-3">
@@ -204,7 +229,7 @@ export const LegalSupportPage: React.FC<LegalSupportPageProps> = ({
                 Deleting your account
               </h2>
               <p className="mb-4">
-                You can delete your account in the app (Profile → Manage my account → Close your account). Deleting your account deletes your personal data. If you created the family, it also deletes the family’s shared data — the other members’ accounts stay, but the family itself is gone. If you only leave a family (Profile → Leave family), the family and its shared memories stay, and you can re-join later with a new invite. Deleting your account does not cancel your store subscription — cancel that separately (see Cancelling above).
+                You can delete your account in the app (Profile → Manage my account → Close your account). Deleting your account deletes your personal data. If you created the family, it also deletes the family’s shared data — the other members’ accounts stay, but the family itself is gone. If you only leave a family (Profile → Leave family), the family and its shared memories stay, and you can re-join later with a new invite. Deleting your account does not cancel your Apple App Store subscription — cancel that separately in App Store settings (see Cancelling above).
               </p>
 
               <h2 className="font-serif-editorial text-2xl font-bold text-[#1A1A2E] mt-9 mb-3">
@@ -215,7 +240,22 @@ export const LegalSupportPage: React.FC<LegalSupportPageProps> = ({
               </p>
 
               <p className="text-[#5C574F] pt-6 border-t border-[#D8E2D8]">
-                Questions? Email <EmailLink />.
+                Questions? Email <EmailLink /> ·{' '}
+                <a
+                  href="/pricing"
+                  onClick={(e) => handleLinkClick(e, 'pricing')}
+                  className="text-[#2D4734] underline underline-offset-2 hover:text-[#5A7A61] font-medium"
+                >
+                  View Pricing
+                </a>{' '}
+                ·{' '}
+                <a
+                  href="/faq"
+                  onClick={(e) => handleLinkClick(e, 'faq')}
+                  className="text-[#2D4734] underline underline-offset-2 hover:text-[#5A7A61] font-medium"
+                >
+                  Read FAQ
+                </a>
               </p>
             </>
           )}
@@ -226,7 +266,23 @@ export const LegalSupportPage: React.FC<LegalSupportPageProps> = ({
                 Famioo Support
               </h1>
               <p className="mb-6">
-                Famioo is the private family organiser app for family photos, videos, shared calendar, tasks, polls and chat.
+                Famioo is a private family social and organiser app for iPhone where families share photos, plans, tasks, polls, chat and memories in one place. See{' '}
+                <a
+                  href="/pricing"
+                  onClick={(e) => handleLinkClick(e, 'pricing')}
+                  className="text-[#2D4734] underline underline-offset-2 hover:text-[#5A7A61] font-medium"
+                >
+                  Famioo Pricing
+                </a>{' '}
+                or browse all answers in our{' '}
+                <a
+                  href="/faq"
+                  onClick={(e) => handleLinkClick(e, 'faq')}
+                  className="text-[#2D4734] underline underline-offset-2 hover:text-[#5A7A61] font-medium"
+                >
+                  Famioo FAQ
+                </a>
+                .
               </p>
 
               <div className="bg-[#FCFAF7] border border-[#D8E2D8] rounded-[20px] p-6 mb-9">
@@ -249,7 +305,7 @@ export const LegalSupportPage: React.FC<LegalSupportPageProps> = ({
                     How do I invite my family?
                   </h3>
                   <p>
-                    Create your family space in the app and share your invite code with the people who belong in your family.
+                    Create your family space in the iPhone app and share your invite code with the people who belong in your family.
                   </p>
                 </div>
 
@@ -258,7 +314,15 @@ export const LegalSupportPage: React.FC<LegalSupportPageProps> = ({
                     How do subscriptions work?
                   </h3>
                   <p>
-                    Family Plan is £5/month for up to 5 people. Family Plan Plus is £7/month for up to 8 people. New families receive a 7-day free trial in the app. Manage or cancel your subscription in your App Store account settings.
+                    Family Plan is £5/month for up to 5 people (including the organiser). Family Plan Plus is £7/month for up to 8 people (including the organiser). Prices may vary by App Store territory. The 7-day free trial starts in-app, one organiser pays for the family (invited members do not need to subscribe), and subscriptions auto-renew unless cancelled in Apple App Store settings. Famioo is launching first on iPhone/iOS; Android is not yet available.{' '}
+                    <a
+                      href="/pricing"
+                      onClick={(e) => handleLinkClick(e, 'pricing')}
+                      className="text-[#2D4734] underline underline-offset-2 hover:text-[#5A7A61] font-medium"
+                    >
+                      See full pricing
+                    </a>
+                    .
                   </p>
                 </div>
 
@@ -267,7 +331,7 @@ export const LegalSupportPage: React.FC<LegalSupportPageProps> = ({
                     How do I delete my account?
                   </h3>
                   <p>
-                    Open Famioo, go to Profile and Manage my account, then choose Delete account. Deleting your account does not cancel your App Store subscription, so cancel that separately in App Store settings if needed.
+                    Open Famioo, go to Profile → Manage my account, then choose Close your account. Deleting your account does not cancel your Apple App Store subscription, so cancel that separately in App Store settings if needed.
                   </p>
                 </div>
 
@@ -282,7 +346,15 @@ export const LegalSupportPage: React.FC<LegalSupportPageProps> = ({
               </div>
 
               <p className="text-[#5C574F] pt-6 border-t border-[#D8E2D8]">
-                Questions? Email <EmailLink />.
+                Questions? Email <EmailLink /> or read all answers on our{' '}
+                <a
+                  href="/faq"
+                  onClick={(e) => handleLinkClick(e, 'faq')}
+                  className="text-[#2D4734] underline underline-offset-2 hover:text-[#5A7A61] font-medium"
+                >
+                  FAQ page
+                </a>
+                .
               </p>
             </>
           )}

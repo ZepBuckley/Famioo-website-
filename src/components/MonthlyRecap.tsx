@@ -284,13 +284,13 @@ export function MonthlyRecap({
 
       {/* Main Title & Subtitle */}
       <div className="mb-4">
-        <h1
+        <p
           className="text-[26px] font-normal text-[#1A1A2E] leading-tight tracking-tight"
           style={{ fontFamily: "'Fraunces', serif", fontStyle: "italic" }}
         >
           {month} in {familyName.replace(/^The\s+/i, "the ")}
           {!familyName.toLowerCase().includes("family") ? " Family" : ""}
-        </h1>
+        </p>
         <p className="text-[13px] text-[#6B7280] mt-1 leading-relaxed">
           A busy but joyful month with {momentsCount} new memories captured.
         </p>

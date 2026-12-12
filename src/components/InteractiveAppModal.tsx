@@ -47,21 +47,19 @@ import {
   FamilyPoll,
   CalendarEventItem,
   ChatMessage,
-  FamilyMember,
 } from '../types';
+import { APP_STORE_URL } from '../config/appStore';
 
 interface InteractiveAppModalProps {
   isOpen: boolean;
   initialTab?: string;
   onClose: () => void;
-  onJoinWaitlist: () => void;
 }
 
 export const InteractiveAppModal: React.FC<InteractiveAppModalProps> = ({
   isOpen,
   initialTab = 'home',
   onClose,
-  onJoinWaitlist,
 }) => {
   const [activeTab, setActiveTab] = useState<'welcome' | 'home' | 'calendar' | 'chat' | 'profile'>(
     (initialTab as any) || 'home'
@@ -245,17 +243,15 @@ export const InteractiveAppModal: React.FC<InteractiveAppModalProps> = ({
             >
               <RotateCcw className="w-4 h-4" />
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                onJoinWaitlist();
-              }}
+            <a
+              href={APP_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="px-3 sm:px-4 py-1.5 rounded-full bg-[#6B8F71] hover:bg-[#5A7A61] text-white text-xs font-semibold transition-colors shadow-2xs cursor-pointer flex items-center gap-1.5"
             >
-              <span>Get Access</span>
+              <span>Start 7-day free trial</span>
               <ArrowRight className="w-3 h-3" />
-            </button>
+            </a>
             <button
               type="button"
               onClick={onClose}

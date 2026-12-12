@@ -11,45 +11,145 @@ import { ScreensShowcase } from './components/ScreensShowcase';
 import { TestimonialQuote } from './components/TestimonialQuote';
 import { HowItWorks } from './components/HowItWorks';
 import { Pricing } from './components/Pricing';
-import { WaitlistBanner } from './components/WaitlistBanner';
+import { DownloadBanner } from './components/DownloadBanner';
 import { Footer } from './components/Footer';
 import { InteractiveAppModal } from './components/InteractiveAppModal';
-import { AuthModal } from './components/AuthModal';
 import { LegalModal } from './components/LegalModal';
-import { LegalSupportPage, type LegalSupportRoute } from './components/LegalSupportPage';
+import { LegalSupportPage } from './components/LegalSupportPage';
+import { PricingPage, type AppPageRoute } from './components/PricingPage';
+import { FaqPage, FAMIOO_FAQS } from './components/FaqPage';
+import { NotFoundPage } from './components/NotFoundPage';
+import { FAMIOO_CORE_DESCRIPTION } from './config/appStore';
 
-type AppRoute = 'home' | LegalSupportRoute;
+type AppRoute = AppPageRoute | 'not-found';
 
 function getRouteFromPath(pathname: string): AppRoute {
   const clean = pathname.toLowerCase().replace(/\/+$/, '').replace(/\.html$/, '');
+  if (clean === '' || clean === '/') return 'home';
+  if (clean === '/pricing') return 'pricing';
+  if (clean === '/faq') return 'faq';
   if (clean === '/privacy') return 'privacy';
   if (clean === '/terms') return 'terms';
   if (clean === '/support') return 'support';
-  return 'home';
+  return 'not-found';
 }
 
-const ROUTE_META: Record<AppRoute, { title: string; description: string }> = {
+interface RouteSeoMeta {
+  title: string;
+  description: string;
+  canonical: string;
+  robots: string;
+}
+
+const ROUTE_META: Record<AppRoute, RouteSeoMeta> = {
   home: {
-    title: 'Famioo - Family Sanctuary',
+    title: 'Famioo — Private Family Social & Organiser App for iPhone',
+    description: FAMIOO_CORE_DESCRIPTION,
+    canonical: 'https://famioo.app/',
+    robots: 'index, follow',
+  },
+  pricing: {
+    title: 'Famioo Pricing — Family Plan & Family Plan Plus',
     description:
-      "Your family's private digital home to organise everyday life, share memories, and stay connected in one calm space.",
+      'Famioo pricing for iPhone: Family Plan £5/month for up to 5 people and Family Plan Plus £7/month for up to 8 people. Start a 7-day free trial in the app.',
+    canonical: 'https://famioo.app/pricing',
+    robots: 'index, follow',
+  },
+  faq: {
+    title: 'Famioo FAQ — Private Family Social & Organiser App',
+    description:
+      'Answers about Famioo, the private family social and organiser app for iPhone: pricing, free trial, family members, privacy and Android availability.',
+    canonical: 'https://famioo.app/faq',
+    robots: 'index, follow',
   },
   privacy: {
     title: 'Privacy Policy | Famioo',
     description:
-      'How Famioo, the private family organiser app, collects, uses and protects family photos, plans, tasks and chat.',
+      'Read how Famioo protects your family’s private photos, plans, tasks and messages.',
+    canonical: 'https://famioo.app/privacy',
+    robots: 'index, follow',
   },
   terms: {
     title: 'Terms of Use | Famioo',
     description:
-      'Terms for Famioo, the private family organiser app for photos, shared calendar, tasks, polls and family chat.',
+      'Famioo terms for the private family calendar and organiser app for iPhone, including Family Plan and Family Plan Plus subscriptions.',
+    canonical: 'https://famioo.app/terms',
+    robots: 'index, follow',
   },
   support: {
     title: 'Support | Famioo',
     description:
-      'Get help with Famioo, the private family organiser app for photos, shared calendar, tasks, polls and family chat.',
+      'Get help with Famioo, the private family calendar and organiser app for iPhone.',
+    canonical: 'https://famioo.app/support',
+    robots: 'index, follow',
+  },
+  'not-found': {
+    title: 'Page Not Found | Famioo',
+    description:
+      'The page you are looking for could not be found on Famioo.',
+    canonical: 'https://famioo.app/',
+    robots: 'noindex',
   },
 };
+
+const FAQ_PAGE_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAMIOO_FAQS.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
+
+const SUPPORT_FAQ_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'How do I invite my family?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Create your family space in the iPhone app and share your invite code with the people who belong in your family.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How do subscriptions work?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Family Plan is £5/month for up to 5 people (including the organiser). Family Plan Plus is £7/month for up to 8 people (including the organiser). Prices may vary by App Store territory. The 7-day free trial starts in-app, one organiser pays for the family (invited members do not need to subscribe), and subscriptions auto-renew unless cancelled in Apple App Store settings. Famioo is launching first on iPhone/iOS; Android is not yet available.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How do I delete my account?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Open Famioo, go to Profile → Manage my account, then choose Close your account. Deleting your account does not cancel your Apple App Store subscription, so cancel that separately in App Store settings if needed.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Is Famioo private?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. Famioo is invite-only, with no public feed. Only members of your family space can see your family moments, plans and chat.',
+      },
+    },
+  ],
+};
+
+function setMetaContent(selector: string, content: string) {
+  const el = document.querySelector(selector);
+  if (el) {
+    el.setAttribute('content', content);
+  }
+}
 
 export default function App() {
   const [activeRoute, setActiveRoute] = useState<AppRoute>(() =>
@@ -59,8 +159,19 @@ export default function App() {
   // Modal states
   const [interactiveModalOpen, setInteractiveModalOpen] = useState(false);
   const [selectedScreenTab, setSelectedScreenTab] = useState<string>('home');
-  const [authModalOpen, setAuthModalOpen] = useState(false);
   const [legalModalType, setLegalModalType] = useState<'privacy' | 'terms' | 'contact' | null>(null);
+
+  // Normalize trailing slashes on known routes in browser history
+  useEffect(() => {
+    const pathname = window.location.pathname;
+    if (pathname.length > 1 && pathname.endsWith('/')) {
+      const normalized = pathname.replace(/\/+$/, '');
+      const route = getRouteFromPath(normalized);
+      if (route !== 'not-found') {
+        window.history.replaceState({}, '', normalized + window.location.search + window.location.hash);
+      }
+    }
+  }, []);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -70,16 +181,46 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
+  // Sync per-page SEO metadata, canonical URL, Open Graph, Twitter cards, and FAQPage JSON-LD
   useEffect(() => {
     const meta = ROUTE_META[activeRoute];
     document.title = meta.title;
-    const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) {
-      descEl.setAttribute('content', meta.description);
+
+    setMetaContent('meta[name="description"]', meta.description);
+    setMetaContent('meta[name="robots"]', meta.robots);
+    setMetaContent('meta[property="og:title"]', meta.title);
+    setMetaContent('meta[property="og:description"]', meta.description);
+    setMetaContent('meta[property="og:url"]', meta.canonical);
+    setMetaContent('meta[name="twitter:title"]', meta.title);
+    setMetaContent('meta[name="twitter:description"]', meta.description);
+
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) {
+      canonicalEl.setAttribute('href', meta.canonical);
+    }
+
+    const existingFaqScript = document.querySelector('script[data-famioo-faq="true"]');
+    const faqSchemaForRoute =
+      activeRoute === 'faq'
+        ? FAQ_PAGE_JSON_LD
+        : activeRoute === 'support'
+        ? SUPPORT_FAQ_JSON_LD
+        : null;
+
+    if (faqSchemaForRoute) {
+      const script = existingFaqScript ?? document.createElement('script');
+      script.setAttribute('type', 'application/ld+json');
+      script.setAttribute('data-famioo-faq', 'true');
+      script.textContent = JSON.stringify(faqSchemaForRoute);
+      if (!existingFaqScript) {
+        document.head.appendChild(script);
+      }
+    } else if (existingFaqScript) {
+      existingFaqScript.remove();
     }
   }, [activeRoute]);
 
-  const navigateToRoute = useCallback((route: AppRoute, sectionId?: string) => {
+  const navigateToRoute = useCallback((route: AppPageRoute, sectionId?: string) => {
     const targetPath = route === 'home' ? (sectionId ? `/#${sectionId}` : '/') : `/${route}`;
     if (window.location.pathname + window.location.hash !== targetPath) {
       window.history.pushState({}, '', targetPath);
@@ -114,9 +255,6 @@ export default function App() {
     [activeRoute, navigateToRoute]
   );
 
-  const scrollToWaitlist = () => scrollToSectionOrHome('waitlist');
-  const scrollToScreens = () => scrollToSectionOrHome('screens');
-
   const handleOpenLiveSimulator = (screenId: string = 'home') => {
     setSelectedScreenTab(screenId);
     setInteractiveModalOpen(true);
@@ -126,11 +264,9 @@ export default function App() {
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans-clean selection:bg-slate-900 selection:text-white">
       {/* Fixed Navigation Header */}
       <Navbar
-        onJoinWaitlist={scrollToWaitlist}
-        onOpenAuth={() => setAuthModalOpen(true)}
         onOpenInteractiveDemo={() => handleOpenLiveSimulator('home')}
         isSubpage={activeRoute !== 'home'}
-        activeRoute={activeRoute}
+        activeRoute={activeRoute === 'not-found' ? 'home' : activeRoute}
         onNavigateHome={(sectionId) => navigateToRoute('home', sectionId)}
         onNavigatePage={(page) => navigateToRoute(page)}
       />
@@ -139,11 +275,7 @@ export default function App() {
         /* Main Content Sections matching exact visual design */
         <main className="flex-1 bg-[#FAFAF8]">
           {/* Hero Section */}
-          <Hero
-            onConnectFamily={scrollToWaitlist}
-            onHaveAccount={() => setAuthModalOpen(true)}
-            onExploreScreens={scrollToScreens}
-          />
+          <Hero />
 
           {/* Section 1: Value Proposition (3 pillars) */}
           <ValueProposition />
@@ -160,13 +292,20 @@ export default function App() {
           <HowItWorks />
 
           {/* Section 5: Transparent Family Pricing */}
-          <Pricing
-            onStartTrial={scrollToWaitlist}
-          />
+          <Pricing onNavigatePage={(page) => navigateToRoute(page)} />
 
-          {/* Section 6: Join Us Early Waitlist Form with VIP invite card */}
-          <WaitlistBanner />
+          {/* Section 6: App Store Launch & Free Trial Banner */}
+          <DownloadBanner />
         </main>
+      ) : activeRoute === 'not-found' ? (
+        <NotFoundPage
+          onNavigateHome={() => navigateToRoute('home')}
+          onNavigatePage={(page) => navigateToRoute(page)}
+        />
+      ) : activeRoute === 'pricing' ? (
+        <PricingPage onNavigate={(route) => navigateToRoute(route)} />
+      ) : activeRoute === 'faq' ? (
+        <FaqPage onNavigate={(route) => navigateToRoute(route)} />
       ) : (
         <LegalSupportPage
           page={activeRoute}
@@ -185,17 +324,6 @@ export default function App() {
         isOpen={interactiveModalOpen}
         initialTab={selectedScreenTab}
         onClose={() => setInteractiveModalOpen(false)}
-        onJoinWaitlist={() => {
-          setInteractiveModalOpen(false);
-          scrollToWaitlist();
-        }}
-      />
-
-      {/* Authentication / Family Invite Modal */}
-      <AuthModal
-        isOpen={authModalOpen}
-        onClose={() => setAuthModalOpen(false)}
-        onSuccess={() => handleOpenLiveSimulator('home')}
       />
 
       {/* Legal & Contact Modals */}

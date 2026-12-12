@@ -1,9 +1,11 @@
 import React from 'react';
 import { ArrowUp, Mail } from 'lucide-react';
-import type { LegalSupportRoute } from './LegalSupportPage';
+import type { AppPageRoute } from './PricingPage';
+import { APP_STORE_URL, FAMIOO_CORE_DESCRIPTION } from '../config/appStore';
+import { AppStoreBadge } from './AppStoreBadge';
 
 interface FooterProps {
-  onNavigatePage: (page: 'home' | LegalSupportRoute) => void;
+  onNavigatePage: (page: AppPageRoute) => void;
   onNavigateHomeSection: (sectionId: string) => void;
 }
 
@@ -17,7 +19,7 @@ export const Footer: React.FC<FooterProps> = ({
 
   const handlePageLinkClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
-    page: LegalSupportRoute
+    page: AppPageRoute
   ) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
       return;
@@ -34,13 +36,7 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="md:col-span-2 space-y-4">
             <a
               href="/"
-              onClick={(e) => {
-                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
-                  return;
-                }
-                e.preventDefault();
-                onNavigatePage('home');
-              }}
+              onClick={(e) => handlePageLinkClick(e, 'home')}
               className="inline-flex items-center gap-2"
             >
               <span className="font-serif-editorial text-2xl font-bold text-[#1A1A2E]">
@@ -49,8 +45,11 @@ export const Footer: React.FC<FooterProps> = ({
               <span className="w-2 h-2 rounded-full bg-[#6B8F71]"></span>
             </a>
             <p className="text-sm text-[#6B7280] max-w-sm leading-relaxed">
-              Your family's private digital home. A calm sanctuary for modern households, crafted for harmony and connection.
+              {FAMIOO_CORE_DESCRIPTION}
             </p>
+            <div className="pt-1">
+              <AppStoreBadge />
+            </div>
             <div className="text-xs text-stone-400">
               © {new Date().getFullYear()} Famioo. All rights reserved. Made with love for families.
             </div>
@@ -58,9 +57,9 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* Product Links */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#1A1A2E]">
+            <h2 className="font-sans-ui text-xs font-bold uppercase tracking-wider text-[#1A1A2E]">
               Navigation
-            </h4>
+            </h2>
             <ul className="space-y-2 text-sm">
               <li>
                 <button
@@ -81,31 +80,41 @@ export const Footer: React.FC<FooterProps> = ({
                 </button>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigateHomeSection('pricing')}
-                  className="hover:text-[#6B8F71] transition-colors cursor-pointer text-left"
+                <a
+                  href="/pricing"
+                  onClick={(e) => handlePageLinkClick(e, 'pricing')}
+                  className="hover:text-[#6B8F71] transition-colors cursor-pointer inline-block"
                 >
                   Pricing
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigateHomeSection('waitlist')}
-                  className="hover:text-[#6B8F71] transition-colors cursor-pointer text-left"
+                <a
+                  href="/faq"
+                  onClick={(e) => handlePageLinkClick(e, 'faq')}
+                  className="hover:text-[#6B8F71] transition-colors cursor-pointer inline-block"
                 >
-                  Waitlist
-                </button>
+                  FAQ
+                </a>
+              </li>
+              <li>
+                <a
+                  href={APP_STORE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#6B8F71] transition-colors inline-block"
+                >
+                  Start 7-day free trial
+                </a>
               </li>
             </ul>
           </div>
 
           {/* Legal & Support */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#1A1A2E]">
-              Legal & Support
-            </h4>
+            <h2 className="font-sans-ui text-xs font-bold uppercase tracking-wider text-[#1A1A2E]">
+              Legal &amp; Support
+            </h2>
             <ul className="space-y-2 text-sm">
               <li>
                 <a
@@ -132,6 +141,15 @@ export const Footer: React.FC<FooterProps> = ({
                   className="hover:text-[#6B8F71] transition-colors cursor-pointer inline-block"
                 >
                   Support
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/faq"
+                  onClick={(e) => handlePageLinkClick(e, 'faq')}
+                  className="hover:text-[#6B8F71] transition-colors cursor-pointer inline-block"
+                >
+                  Frequently Asked Questions
                 </a>
               </li>
             </ul>

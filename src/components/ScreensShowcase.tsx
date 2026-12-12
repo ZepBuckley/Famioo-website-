@@ -41,7 +41,7 @@ export const ScreensShowcase: React.FC<ScreensShowcaseProps> = ({
             <span className="italic text-[#1A1A2E] font-normal underline decoration-[#6B8F71]/40 underline-offset-8">calm space</span>
           </h2>
           <p className="text-base sm:text-lg text-[#6B7280]">
-            Making sure you never miss a moment.
+            A private family social app and family organiser app for iPhone — built for private family photos, shared plans, shared family tasks, family polls and chat.
           </p>
         </div>
 
@@ -91,8 +91,8 @@ export const ScreensShowcase: React.FC<ScreensShowcaseProps> = ({
               key={screenKey}
               className="flex-shrink-0 flex flex-col items-center snap-center w-[290px] sm:w-[325px] group"
             >
-              {/* Phone Mockup Frame */}
-              <div className="relative">
+              {/* Phone Mockup Frame (decorative preview; semantic description is below) */}
+              <div className="relative" aria-hidden="true">
                 <AppPhoneMockup
                   screenType={screenKey}
                   onOpenLiveSimulator={onOpenLiveSimulator}

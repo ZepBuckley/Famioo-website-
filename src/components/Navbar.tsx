@@ -1,20 +1,17 @@
 import React, { useState, useEffect } from 'react';
-import { User, Menu, X, Shield, Sparkles, ChevronRight } from 'lucide-react';
-import type { LegalSupportRoute } from './LegalSupportPage';
+import { Menu, X, Shield, Sparkles, ChevronRight } from 'lucide-react';
+import type { AppPageRoute } from './PricingPage';
+import { APP_STORE_URL } from '../config/appStore';
 
 interface NavbarProps {
-  onJoinWaitlist: () => void;
-  onOpenAuth: () => void;
   onOpenInteractiveDemo: (screenId?: string) => void;
   isSubpage?: boolean;
-  activeRoute?: 'home' | LegalSupportRoute;
+  activeRoute?: AppPageRoute;
   onNavigateHome?: (sectionId?: string) => void;
-  onNavigatePage?: (page: 'home' | LegalSupportRoute) => void;
+  onNavigatePage?: (page: AppPageRoute) => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
-  onJoinWaitlist,
-  onOpenAuth,
   onOpenInteractiveDemo,
   isSubpage = false,
   activeRoute = 'home',
@@ -44,13 +41,16 @@ export const Navbar: React.FC<NavbarProps> = ({
     }
   };
 
-  const handleSupportLink = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const handlePageLink = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    target: AppPageRoute
+  ) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
       return;
     }
     if (onNavigatePage) {
       e.preventDefault();
-      onNavigatePage('support');
+      onNavigatePage(target);
     }
   };
 
@@ -85,7 +85,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </a>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden md:flex items-center gap-6 lg:gap-8">
+            <nav className="hidden md:flex items-center gap-5 lg:gap-7">
               <a
                 href="/#about"
                 onClick={(e) => handleSectionLink(e, 'about')}
@@ -128,13 +128,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                       : 'bg-[#6B8F71]/30 text-white border-white/20'
                   }`}
                 >
-                  Live
+                  Demo
                 </span>
               </a>
               <a
                 href="/#how-it-works"
                 onClick={(e) => handleSectionLink(e, 'how-it-works')}
-                className={`text-sm font-medium whitespace-nowrap transition-colors ${
+                className={`hidden lg:inline-block text-sm font-medium whitespace-nowrap transition-colors ${
                   showSolidBar
                     ? 'text-[#6B7280] hover:text-[#1A1A2E]'
                     : 'text-white/85 hover:text-white drop-shadow-xs'
@@ -144,10 +144,12 @@ export const Navbar: React.FC<NavbarProps> = ({
                 How It Works
               </a>
               <a
-                href="/#pricing"
-                onClick={(e) => handleSectionLink(e, 'pricing')}
+                href="/pricing"
+                onClick={(e) => handlePageLink(e, 'pricing')}
                 className={`text-sm font-medium whitespace-nowrap transition-colors ${
-                  showSolidBar
+                  activeRoute === 'pricing'
+                    ? 'text-[#2D4734] font-semibold'
+                    : showSolidBar
                     ? 'text-[#6B7280] hover:text-[#1A1A2E]'
                     : 'text-white/85 hover:text-white drop-shadow-xs'
                 }`}
@@ -156,8 +158,22 @@ export const Navbar: React.FC<NavbarProps> = ({
                 Pricing
               </a>
               <a
+                href="/faq"
+                onClick={(e) => handlePageLink(e, 'faq')}
+                className={`text-sm font-medium whitespace-nowrap transition-colors ${
+                  activeRoute === 'faq'
+                    ? 'text-[#2D4734] font-semibold'
+                    : showSolidBar
+                    ? 'text-[#6B7280] hover:text-[#1A1A2E]'
+                    : 'text-white/85 hover:text-white drop-shadow-xs'
+                }`}
+                id="nav-link-faq"
+              >
+                FAQ
+              </a>
+              <a
                 href="/support"
-                onClick={handleSupportLink}
+                onClick={(e) => handlePageLink(e, 'support')}
                 className={`text-sm font-medium whitespace-nowrap transition-colors ${
                   activeRoute === 'support'
                     ? 'text-[#2D4734] font-semibold'
@@ -173,33 +189,19 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {/* Right Action CTAs */}
             <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={onJoinWaitlist}
-                className={`hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full text-sm font-semibold active:scale-[0.98] transition-all shadow-xs cursor-pointer ${
+              <a
+                href={APP_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`hidden sm:inline-flex items-center justify-center px-3.5 py-1.5 rounded-full text-xs font-semibold active:scale-[0.98] transition-all shadow-xs cursor-pointer whitespace-nowrap ${
                   showSolidBar
                     ? 'text-white bg-[#6B8F71] hover:bg-[#5A7A61]'
                     : 'text-white bg-[#6B8F71] hover:bg-[#5A7A61] shadow-md'
                 }`}
-                id="nav-cta-waitlist"
+                id="nav-cta-trial"
               >
-                Join the Waitlist
-              </button>
-
-              <button
-                type="button"
-                onClick={onOpenAuth}
-                className={`w-10 h-10 rounded-full border flex items-center justify-center transition-colors cursor-pointer shadow-2xs ${
-                  showSolidBar
-                    ? 'border-[#E5E7EB] bg-white text-[#1A1A2E] hover:bg-stone-50 hover:border-stone-300'
-                    : 'border-white/20 bg-black/30 backdrop-blur-xs text-white hover:bg-black/50'
-                }`}
-                aria-label="Account Login or Profile"
-                id="nav-cta-account"
-                title="Account / Sign in"
-              >
-                <User className="w-4.5 h-4.5" />
-              </button>
+                Start 7-day free trial
+              </a>
 
               {/* Mobile menu toggle button */}
               <button
@@ -278,7 +280,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="text-lg font-medium text-[#1A1A2E] py-2 border-b border-stone-100 flex items-center justify-between"
               >
                 <span>
-                  App Preview <span className="text-xs bg-[#EBF2EC] text-[#5A7A61] border border-[#6B8F71]/30 font-semibold px-2 py-0.5 rounded-full ml-2">Live Demo</span>
+                  App Preview <span className="text-xs bg-[#EBF2EC] text-[#5A7A61] border border-[#6B8F71]/30 font-semibold px-2 py-0.5 rounded-full ml-2">Demo</span>
                 </span>
                 <ChevronRight className="w-4 h-4 text-stone-400" />
               </a>
@@ -294,10 +296,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <ChevronRight className="w-4 h-4 text-stone-400" />
               </a>
               <a
-                href="/#pricing"
+                href="/pricing"
                 onClick={(e) => {
                   setMobileMenuOpen(false);
-                  handleSectionLink(e, 'pricing');
+                  handlePageLink(e, 'pricing');
                 }}
                 className="text-lg font-medium text-[#1A1A2E] py-2 border-b border-stone-100 flex items-center justify-between"
               >
@@ -305,10 +307,21 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <ChevronRight className="w-4 h-4 text-stone-400" />
               </a>
               <a
+                href="/faq"
+                onClick={(e) => {
+                  setMobileMenuOpen(false);
+                  handlePageLink(e, 'faq');
+                }}
+                className="text-lg font-medium text-[#1A1A2E] py-2 border-b border-stone-100 flex items-center justify-between"
+              >
+                FAQ
+                <ChevronRight className="w-4 h-4 text-stone-400" />
+              </a>
+              <a
                 href="/support"
                 onClick={(e) => {
                   setMobileMenuOpen(false);
-                  handleSupportLink(e);
+                  handlePageLink(e, 'support');
                 }}
                 className="text-lg font-medium text-[#1A1A2E] py-2 border-b border-stone-100 flex items-center justify-between"
               >
@@ -330,32 +343,22 @@ export const Navbar: React.FC<NavbarProps> = ({
                 Test Drive Interactive Demo
               </button>
 
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onJoinWaitlist();
-                }}
-                className="w-full py-3.5 rounded-full bg-[#6B8F71] text-white font-semibold text-sm shadow-sm hover:bg-[#5A7A61] transition-colors"
-              >
-                Join the Waitlist
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenAuth();
-                }}
-                className="w-full py-2.5 text-center text-sm font-medium text-[#6B7280] hover:text-[#1A1A2E]"
-              >
-                I already have an account →
-              </button>
+              <div className="flex justify-center">
+                <a
+                  href={APP_STORE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-5 py-2.5 rounded-full bg-[#6B8F71] text-white font-semibold text-sm shadow-sm hover:bg-[#5A7A61] transition-colors inline-flex items-center justify-center"
+                >
+                  Start 7-day free trial
+                </a>
+              </div>
             </div>
 
             <div className="pt-2 text-center text-xs text-[#6B7280] flex items-center justify-center gap-1.5">
               <Shield className="w-3.5 h-3.5 text-[#6B8F71]" />
-              Private by design. Just for your family.
+              <span>Private by design. Just for your family.</span>
             </div>
           </div>
         </div>

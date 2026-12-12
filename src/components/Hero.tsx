@@ -2,18 +2,10 @@ import React from 'react';
 import { Shield, ArrowRight, Lock } from 'lucide-react';
 import { motion } from 'motion/react';
 import heroFamilyBg from '../assets/images/hero_family_background_1788271600334.jpg';
+import { APP_STORE_URL } from '../config/appStore';
+import { AppStoreBadge } from './AppStoreBadge';
 
-interface HeroProps {
-  onConnectFamily: () => void;
-  onHaveAccount: () => void;
-  onExploreScreens: () => void;
-}
-
-export const Hero: React.FC<HeroProps> = ({
-  onConnectFamily,
-  onHaveAccount,
-  onExploreScreens,
-}) => {
+export const Hero: React.FC = () => {
   return (
     <section className="relative min-h-[92vh] lg:min-h-[96vh] flex items-center justify-center pt-28 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden bg-slate-950">
       {/* Warm Photographic Background with Reduced Gradient */}
@@ -61,10 +53,11 @@ export const Hero: React.FC<HeroProps> = ({
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-base sm:text-lg md:text-xl text-white/95 max-w-2xl font-normal leading-relaxed mb-9 drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)] px-2"
+          className="text-base sm:text-lg md:text-xl text-white/95 max-w-2xl font-normal leading-relaxed mb-8 drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)] px-2"
         >
-          Share what's happening, organise everyday life, and keep the moments
-          that matter in one beautiful, calm space designed just for your household.
+          A private social and organiser app made just for your family. Share
+          private family photos, everyday plans, shared family tasks, family
+          polls and chat on iPhone in one calm digital home.
         </motion.p>
 
         {/* Call to Action Buttons */}
@@ -72,26 +65,20 @@ export const Hero: React.FC<HeroProps> = ({
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 w-full sm:w-auto mb-8"
+          className="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-auto mb-7"
         >
-          <button
-            type="button"
-            onClick={onConnectFamily}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-base font-semibold text-white bg-[#6B8F71] hover:bg-[#5A7A61] active:scale-[0.98] transition-all shadow-lg hover:shadow-xl cursor-pointer group"
-            id="hero-connect-btn"
+          <a
+            href={APP_STORE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-white bg-[#6B8F71] hover:bg-[#5A7A61] active:scale-[0.98] transition-all shadow-lg hover:shadow-xl cursor-pointer group whitespace-nowrap"
+            id="hero-start-trial-btn"
           >
-            <span>Connect your family</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </button>
+            <span>Start 7-day free trial</span>
+            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+          </a>
 
-          <button
-            type="button"
-            onClick={onHaveAccount}
-            className="w-full sm:w-auto px-5 py-3.5 text-base font-medium text-white hover:text-white/80 transition-colors cursor-pointer drop-shadow-sm"
-            id="hero-login-btn"
-          >
-            I already have an account
-          </button>
+          <AppStoreBadge />
         </motion.div>
 
         {/* Trust caption */}
@@ -99,7 +86,7 @@ export const Hero: React.FC<HeroProps> = ({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/40 backdrop-blur-xs border border-white/10 text-xs sm:text-sm text-stone-300 drop-shadow-sm"
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/40 backdrop-blur-xs border border-white/10 text-xs sm:text-sm text-stone-200 drop-shadow-sm"
         >
           <Lock className="w-3.5 h-3.5 text-[#A2C7A8]" />
           <span>Private by design. Just for your family.</span>

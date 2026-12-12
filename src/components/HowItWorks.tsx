@@ -1,21 +1,21 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { UserPlus, Link2, Sparkles } from 'lucide-react';
+import { Smartphone, Link2, Sparkles } from 'lucide-react';
 
 export const HowItWorks: React.FC = () => {
   const steps = [
     {
       number: '1',
-      title: 'Create your account',
+      title: 'Start on iPhone',
       description:
-        'Sign up in seconds and name your family sanctuary. No complicated setup required.',
-      icon: UserPlus,
+        'Famioo is launching first on iPhone/iOS via the Apple App Store (currently Waiting for Review). Create your account in the app and start a 7-day free trial.',
+      icon: Smartphone,
     },
     {
       number: '2',
       title: 'Invite the family',
       description:
-        'Send a secure link to your partner, older kids, or grandparents to join the circle.',
+        'Share an invite code with your partner, older kids, or grandparents — up to 5 people on Family Plan, or up to 8 on Family Plan Plus.',
       icon: Link2,
     },
     {
@@ -35,7 +35,7 @@ export const HowItWorks: React.FC = () => {
           Getting started is simple
         </h2>
         <p className="text-base sm:text-lg text-[#6B7280]">
-          Set up your family sanctuary in minutes.
+          Famioo accounts are created and accessed in the iPhone app only. Android is not yet available.
         </p>
       </div>
 

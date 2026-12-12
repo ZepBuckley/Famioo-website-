@@ -110,10 +110,3 @@ export interface Testimonial {
   members?: string;
 }
 
-export interface WaitlistSubmission {
-  firstName: string;
-  email: string;
-  position: number;
-  referralCode: string;
-  date: string;
-}

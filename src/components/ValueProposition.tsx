@@ -1,6 +1,7 @@
 import React from 'react';
-import { Pin, Sparkles, Image as ImageIcon, HeartHandshake, ShieldCheck } from 'lucide-react';
+import { Pin, Sparkles, Image as ImageIcon } from 'lucide-react';
 import { motion } from 'motion/react';
+import { FAMIOO_CORE_DESCRIPTION } from '../config/appStore';
 
 export const ValueProposition: React.FC = () => {
   const cards = [
@@ -41,8 +42,7 @@ export const ValueProposition: React.FC = () => {
           </span>
         </h2>
         <p className="text-base sm:text-lg text-[#6B7280] leading-relaxed max-w-2xl mx-auto">
-          Modern family life can be chaotic. Famioo replaces the noise with a
-          calm, organized sanctuary.
+          {FAMIOO_CORE_DESCRIPTION}
         </p>
       </div>
 
