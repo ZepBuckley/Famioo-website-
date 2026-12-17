@@ -76,6 +76,23 @@ export const FAMIOO_FAQS: FaqItem[] = [
       'Cancel in your Apple App Store subscription settings. Access continues until the end of the paid period, and cancelling does not delete your family memories.',
     link: { label: 'Read Terms of Use', route: 'terms' },
   },
+  {
+    question:
+      'What is the best family calendar app for keeping everyone organised in one place?',
+    answer:
+      'A great family calendar app gives everyone in the household one shared view of daily life without clutter or ads. Famioo brings your shared family calendar, household tasks, gentle reminders and quick family polls together in one calm place — so school runs, clubs and appointments stay visible to both parents and older kids without juggling multiple apps.',
+  },
+  {
+    question: 'How can parents reduce the mental load of managing a household?',
+    answer:
+      "Reducing the mental load of parenting starts with moving invisible details — appointments, permission slips, school dinner top-ups and grocery lists — out of one parent's head and into a shared system. In Famioo, shared tasks and gentle reminders let partners and older children see what needs doing and pick up tasks without constant verbal reminders.",
+  },
+  {
+    question:
+      'What is a calm way to give older kids and teens responsibility at home?',
+    answer:
+      'Famioo gives tweens and teens a safe, ad-free place to check the family calendar, see their own tasks and vote in family polls. Because it is completely private and non-algorithmic, they gain real independence inside the household without being pushed onto public social media feeds.',
+  },
 ];
 
 export const HOME_FAQS: FaqItem[] = FAMIOO_FAQS.filter(
