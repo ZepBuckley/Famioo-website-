@@ -1,25 +1,44 @@
-# Famioo
+Famioo
+Famioo is your family's private social home — a private social and organiser app for iPhone where families share photos, plans, tasks, polls, chat and memories in one place. Invite-only, no ads, no public feed, no followers. Distinct from similarly named apps such as Famio.
 
-Famioo is your family’s private social home — a private social and organiser app for iPhone where families share photos, plans, tasks, polls, chat and memories in one place.
+What Famioo does
+- Private family feed for photo and video moments
+- Family chat, shared calendar/plans, shared tasks and reminders
+- Family polls
+- Weekly Home with past weeks in Memories
+- Monthly Recap video made from the family's moments (up to 30 seconds)
 
-Famioo is not a public social network and is distinct from other similarly named apps such as "Famio". It is an invite-only private family social and organiser app for iPhone with no ads, no public feed, and no followers.
+What goes in
+- Photos, videos, chat messages, plans/events, tasks, poll votes and comments added by invited family members in the iPhone app
+- One organiser creates the family and invites members with an invite code
 
-## Plans & Pricing
-- Family Plan: £5/month for up to 5 people total including the organiser.
-- Family Plan Plus: £7/month for up to 8 people total including the organiser.
-- One organiser pays for the whole family; invited family members do not each need to subscribe.
-- A 7-day free trial starts in the iPhone app.
-- Subscriptions auto-renew unless cancelled in Apple App Store settings.
-- Prices may vary by App Store territory.
+What comes out
+- One private family space where invited members see the same moments, plans, tasks, polls and chat
+- Past weeks organised in Memories and a Monthly Recap of the month's moments
 
-## Platform Availability & Release Status
-- Launching first on iPhone/iOS via the Apple App Store (currently Waiting for Review with manual release selected — not yet live on the App Store).
-- Android is not yet available (no Google Play release).
+Limits
+- iPhone/iOS first; Android is not yet available
+- Family Plan: up to 5 people total including the organiser
+- Family Plan Plus: up to 8 people total including the organiser
+- 7-day free trial starts in the app, counts as Family Plan (up to 5), and does not automatically charge when it ends
+- Not end-to-end encrypted; uses secure sign-in, access controls and encrypted connections/storage
+- Available on the Apple App Store for iPhone: https://apps.apple.com/app/id6844277665
 
-## Website Pages
+Pricing
+- Family Plan: £5/month (US $6.49/month), up to 5 people
+- Family Plan Plus: £7/month (US $9.09/month), up to 8 people
+- One organiser pays for the whole household; invited members do not each subscribe
+- Subscriptions auto-renew monthly unless cancelled in Apple App Store settings; access continues to the end of the paid period
+- Prices may vary by App Store territory
+
+Availability
+- Available on the Apple App Store for iPhone: https://apps.apple.com/app/id6844277665
+- Android/Google Play is not yet available
+
+Key pages
 - Homepage: https://famioo.app/
-- Pricing (Family Plan & Family Plan Plus): https://famioo.app/pricing
-- Frequently Asked Questions (FAQ): https://famioo.app/faq
+- Pricing: https://famioo.app/pricing
+- FAQ: https://famioo.app/faq
 - Privacy Policy: https://famioo.app/privacy
 - Terms of Use: https://famioo.app/terms
 - Support: https://famioo.app/support
