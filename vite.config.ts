@@ -36,15 +36,47 @@ const STATIC_ROUTES: StaticRouteMeta[] = [
             name: 'What is Famioo?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Famioo is your family’s private social home — a private social and organiser app for iPhone where families share photos, plans, tasks, polls, chat and memories in one place.',
+              text: "Famioo is your family's private social home — a private social and organiser app for iPhone where families share photos, plans, tasks, polls, chat and memories in one place.",
             },
           },
           {
             '@type': 'Question',
-            name: 'How much does Famioo cost?',
+            name: 'How much does Famioo cost per household?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Family Plan is £5/month for up to 5 people. Family Plan Plus is £7/month for up to 8 people. Prices may vary by App Store territory.',
+              text: 'Family Plan is £5/month for up to 5 people and Family Plan Plus is £7/month for up to 8 people. One organiser pays for the whole household; invited members do not each subscribe.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: "Is Famioo really private? Who can see our family's photos and plans?",
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: "Only people you personally invite with your family's invite code can see your space. There are no public profiles, no searchable accounts, no public feed and no strangers who can stumble across your family's photos or plans.",
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'What happens during the 7-day free trial?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'You get full access in the iPhone app to your private family feed, shared calendar, tasks, reminders, polls, chat and monthly recaps for 7 days. The trial is in-app only and does not automatically charge you when it ends — you choose whether to subscribe.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'How is Famioo different from our family or school WhatsApp group?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: "WhatsApp is built for fast back-and-forth messaging, so PE kit reminders, pick-up swaps and milestone photos quickly get buried under dozens of chats. Famioo keeps your household's plans, tasks, polls and chronological memories separate from chat noise, so important details stay visible in one calm place.",
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Is Famioo available on Android?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Not yet. Famioo is launching first on iPhone/iOS, and Android is not currently available.',
             },
           },
           {
@@ -57,34 +89,10 @@ const STATIC_ROUTES: StaticRouteMeta[] = [
           },
           {
             '@type': 'Question',
-            name: 'Is there a free trial?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes. Famioo includes a 7-day free trial that starts in the iPhone app.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Is Famioo available on Android?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Not yet. Famioo is launching first on iPhone/iOS. Android is not currently available.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Is Famioo private?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes. Famioo is private by design, with no ads and no public feed. Only invited family members can access the family space.',
-            },
-          },
-          {
-            '@type': 'Question',
             name: 'Is Famioo end-to-end encrypted?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Famioo uses secure sign-in, access controls and encrypted connections. Famioo does not claim end-to-end encryption — family content is protected through family membership access rules and encrypted connections and storage.',
+              text: 'Famioo uses secure sign-in, access controls and encrypted connections and storage. Famioo does not claim end-to-end encryption.',
             },
           },
           {
@@ -92,15 +100,7 @@ const STATIC_ROUTES: StaticRouteMeta[] = [
             name: 'What can families do in Famioo?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Share photo moments, chat, organise plans and tasks, run family polls and replay monthly memories.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'How do I cancel Famioo?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Cancel in Apple App Store subscription settings. Access continues until the end of the paid period.',
+              text: 'Share photo and video moments, chat privately, organise plans and tasks, run family polls and replay monthly memories.',
             },
           },
           {
@@ -109,6 +109,14 @@ const STATIC_ROUTES: StaticRouteMeta[] = [
             acceptedAnswer: {
               '@type': 'Answer',
               text: 'Famioo is a private social app made only for your family, combined with organiser tools for plans, tasks, polls, chat and memories. There is no public feed, no followers and no ads.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'How do I cancel Famioo?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Cancel in your Apple App Store subscription settings. Access continues until the end of the paid period, and cancelling does not delete your family memories.',
             },
           },
         ],

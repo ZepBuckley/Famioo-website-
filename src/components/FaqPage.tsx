@@ -1,72 +1,10 @@
 import React from 'react';
 import { ArrowLeft, ArrowRight, HelpCircle } from 'lucide-react';
-import { APP_STORE_URL, FAMIOO_CORE_DESCRIPTION } from '../config/appStore';
+import { APP_STORE_URL } from '../config/appStore';
+import { FAMIOO_FAQS, type FaqItem } from '../data/faqData';
 import type { AppPageRoute } from './PricingPage';
 
-export interface FaqItem {
-  question: string;
-  answer: string;
-  link?: {
-    label: string;
-    route: AppPageRoute;
-  };
-}
-
-export const FAMIOO_FAQS: FaqItem[] = [
-  {
-    question: 'What is Famioo?',
-    answer: FAMIOO_CORE_DESCRIPTION,
-  },
-  {
-    question: 'How much does Famioo cost?',
-    answer:
-      'Family Plan is £5/month for up to 5 people. Family Plan Plus is £7/month for up to 8 people. Prices may vary by App Store territory.',
-    link: { label: 'View full pricing details', route: 'pricing' },
-  },
-  {
-    question: 'Who pays for Famioo?',
-    answer:
-      'One organiser pays for the whole family. Invited family members do not each need to subscribe.',
-    link: { label: 'See Family Plan & Plus', route: 'pricing' },
-  },
-  {
-    question: 'Is there a free trial?',
-    answer:
-      'Yes. Famioo includes a 7-day free trial that starts in the iPhone app.',
-  },
-  {
-    question: 'Is Famioo available on Android?',
-    answer:
-      'Not yet. Famioo is launching first on iPhone/iOS. Android is not currently available.',
-  },
-  {
-    question: 'Is Famioo private?',
-    answer:
-      'Yes. Famioo is private by design, with no ads and no public feed. Only invited family members can access the family space.',
-    link: { label: 'Read our Privacy Policy', route: 'privacy' },
-  },
-  {
-    question: 'Is Famioo end-to-end encrypted?',
-    answer:
-      'Famioo uses secure sign-in, access controls and encrypted connections. Famioo does not claim end-to-end encryption — family content is protected through family membership access rules and encrypted connections and storage.',
-  },
-  {
-    question: 'What can families do in Famioo?',
-    answer:
-      'Share photo moments, chat, organise plans and tasks, run family polls and replay monthly memories.',
-  },
-  {
-    question: 'How do I cancel Famioo?',
-    answer:
-      'Cancel in Apple App Store subscription settings. Access continues until the end of the paid period.',
-    link: { label: 'Read Terms of Use', route: 'terms' },
-  },
-  {
-    question: 'Is Famioo a social media app?',
-    answer:
-      'Famioo is a private social app made only for your family, combined with organiser tools for plans, tasks, polls, chat and memories. There is no public feed, no followers and no ads.',
-  },
-];
+export { FAMIOO_FAQS, type FaqItem };
 
 interface FaqPageProps {
   onNavigate: (route: AppPageRoute) => void;

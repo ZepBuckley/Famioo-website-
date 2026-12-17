@@ -11,6 +11,7 @@ import { ScreensShowcase } from './components/ScreensShowcase';
 import { TestimonialQuote } from './components/TestimonialQuote';
 import { HowItWorks } from './components/HowItWorks';
 import { Pricing } from './components/Pricing';
+import { HomeFaq } from './components/HomeFaq';
 import { DownloadBanner } from './components/DownloadBanner';
 import { Footer } from './components/Footer';
 import { InteractiveAppModal } from './components/InteractiveAppModal';
@@ -294,7 +295,10 @@ export default function App() {
           {/* Section 5: Transparent Family Pricing */}
           <Pricing onNavigatePage={(page) => navigateToRoute(page)} />
 
-          {/* Section 6: App Store Launch & Free Trial Banner */}
+          {/* Section 6: Frequently Asked Questions */}
+          <HomeFaq onNavigatePage={(page) => navigateToRoute(page)} />
+
+          {/* Section 7: App Store Launch & Free Trial Banner */}
           <DownloadBanner />
         </main>
       ) : activeRoute === 'not-found' ? (
