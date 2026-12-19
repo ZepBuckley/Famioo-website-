@@ -9,6 +9,7 @@ interface StaticRouteMeta {
   title: string;
   description: string;
   canonical: string;
+  ogType?: 'website' | 'article';
   extraJsonLd?: string;
 }
 
@@ -148,6 +149,270 @@ const STATIC_ROUTES: StaticRouteMeta[] = [
     </script>`,
   },
   {
+    filename: 'blog.html',
+    title: 'Famioo Blog — Family Organisation, Shared Calendars & Private Photos',
+    description:
+      'Guides for parents on reducing the mental load of family life, keeping a shared family calendar, and sharing family photos privately.',
+    canonical: 'https://famioo.app/blog',
+  },
+  {
+    filename:
+      'blog/how-to-organise-family-life-mental-load-shared-calendar-private-photos.html',
+    title:
+      'How to Organise Family Life | Shared Calendar, Tasks & Private Photos | Famioo',
+    description:
+      'Reduce the mental load of family life with a shared family calendar, tasks with names on them, family polls and private photos — without plans getting buried in the group chat.',
+    canonical:
+      'https://famioo.app/blog/how-to-organise-family-life-mental-load-shared-calendar-private-photos',
+    ogType: 'article',
+    extraJsonLd: `<script type="application/ld+json" data-famioo-article="true">
+      ${JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline:
+          'How to Organise Family Life Without Holding It All in Your Head',
+        description:
+          'Reduce the mental load of family life with a shared family calendar, tasks with names on them, family polls and private photos — without plans getting buried in the group chat.',
+        datePublished: '2026-12-19',
+        dateModified: '2026-12-19',
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id':
+            'https://famioo.app/blog/how-to-organise-family-life-mental-load-shared-calendar-private-photos',
+        },
+        image: 'https://famioo.app/og-image.jpg',
+        author: {
+          '@type': 'Organization',
+          name: 'Famioo',
+          url: 'https://famioo.app',
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Famioo',
+          url: 'https://famioo.app',
+          logo: {
+            '@type': 'ImageObject',
+            url: 'https://famioo.app/og-image.jpg',
+          },
+        },
+      })}
+    </script>
+    <script type="application/ld+json" data-famioo-faq="true">
+      ${JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'How much does Famioo cost per household?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Family Plan is £5/month for up to 5 people and Family Plan Plus is £7/month for up to 8. One organiser pays for the whole household.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: "Is Famioo really private? Who can see our family's photos and plans?",
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Only people you personally invite can see your family space. There are no public profiles, no public feed and no ads.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'What happens during the 7-day free trial?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'You get full access in the iPhone app for 7 days. The trial does not automatically charge you when it ends; you choose whether to subscribe.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Can grandparents join Famioo?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes, if they use an iPhone: invite them to your family space to see shared photos, plans and chat privately, without public social media.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Is Famioo available on Android?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Not yet. Famioo is launching first on iPhone/iOS.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'How is Famioo different from a family WhatsApp group?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'WhatsApp buries plans and photos in chat noise. Famioo separates your calendar, tasks, polls and memories from chat, so important details stay visible in one calm place.',
+            },
+          },
+        ],
+      })}
+    </script>`,
+  },
+  {
+    filename: 'blog/famioo-vs-whatsapp-family-group-chat.html',
+    title: 'Famioo vs WhatsApp for Families | Private Family App vs Group Chat',
+    description:
+      'Family plans, photos and decisions get buried in WhatsApp group chats. Compare WhatsApp with Famioo, a private family app with calendar, tasks, polls, chat and memories.',
+    canonical: 'https://famioo.app/blog/famioo-vs-whatsapp-family-group-chat',
+    ogType: 'article',
+    extraJsonLd: `<script type="application/ld+json" data-famioo-article="true">
+      ${JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline:
+          'Famioo vs WhatsApp Group Chat: Why Family Plans Get Buried, and What to Use Instead',
+        description:
+          'Family plans, photos and decisions get buried in WhatsApp group chats. Compare WhatsApp with Famioo, a private family app with calendar, tasks, polls, chat and memories.',
+        datePublished: '2026-12-19',
+        dateModified: '2026-12-19',
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': 'https://famioo.app/blog/famioo-vs-whatsapp-family-group-chat',
+        },
+        image: 'https://famioo.app/og-image.jpg',
+        author: {
+          '@type': 'Organization',
+          name: 'Famioo',
+          url: 'https://famioo.app',
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Famioo',
+          url: 'https://famioo.app',
+          logo: {
+            '@type': 'ImageObject',
+            url: 'https://famioo.app/og-image.jpg',
+          },
+        },
+      })}
+    </script>
+    <script type="application/ld+json" data-famioo-faq="true">
+      ${JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'What is the best alternative to a family WhatsApp group?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'If you need more than chat, look for a private family app with a shared calendar, tasks, polls and photo memories. Famioo is built for exactly that, invite-only and without a public feed.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'How do we decide a date everyone can make without a long chat thread?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Use a family poll with the date options, let everyone vote, and keep the result with the plan instead of buried in messages.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Can grandparents use Famioo instead of WhatsApp?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes, if they use an iPhone. Invite them to see private photos, plans and chat without joining public social media.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Does Famioo replace WhatsApp completely?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Not necessarily. Many families keep WhatsApp for everyday messaging and use Famioo for plans, tasks, decisions and memories that must not get buried.',
+            },
+          },
+        ],
+      })}
+    </script>`,
+  },
+  {
+    filename: 'blog/chores-by-age-kids-teens-without-nagging.html',
+    title: 'Chores by Age for Kids & Teens | Family Tasks Without Nagging | Famioo',
+    description:
+      'Age-by-age chore ideas for children and teenagers, how to split tasks fairly between siblings, and how shared family tasks and reminders reduce nagging at home.',
+    canonical: 'https://famioo.app/blog/chores-by-age-kids-teens-without-nagging',
+    ogType: 'article',
+    extraJsonLd: `<script type="application/ld+json" data-famioo-article="true">
+      ${JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline:
+          'Chores by Age: How to Give Kids and Teens Responsibility at Home Without Nagging',
+        description:
+          'Age-by-age chore ideas for children and teenagers, how to split tasks fairly between siblings, and how shared family tasks and reminders reduce nagging at home.',
+        datePublished: '2026-12-19',
+        dateModified: '2026-12-19',
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': 'https://famioo.app/blog/chores-by-age-kids-teens-without-nagging',
+        },
+        image: 'https://famioo.app/og-image.jpg',
+        author: {
+          '@type': 'Organization',
+          name: 'Famioo',
+          url: 'https://famioo.app',
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Famioo',
+          url: 'https://famioo.app',
+          logo: {
+            '@type': 'ImageObject',
+            url: 'https://famioo.app/og-image.jpg',
+          },
+        },
+      })}
+    </script>
+    <script type="application/ld+json" data-famioo-faq="true">
+      ${JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'What chores should a 10-year-old do?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Most 10-year-olds can make their bed, tidy their room, pack their school bag, sort laundry, empty small bins and help prepare simple food.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'How do I get teenagers to help around the house?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Give real responsibility, agree jobs together, put tasks and reminders in a shared system, and review weekly instead of nagging daily.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'How do we split chores fairly between siblings of different ages?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Match jobs to age and ability, rotate unpopular jobs, put a name on every task, and review the split together once a week.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'What is the best app for family chores and tasks?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Look for shared tasks with names and reminders, a shared calendar, and privacy for children. Famioo combines family tasks, calendar, polls, chat and private photos in one invite-only iPhone app.',
+            },
+          },
+        ],
+      })}
+    </script>`,
+  },
+  {
     filename: 'privacy.html',
     title: 'Privacy Policy | Famioo',
     description:
@@ -240,6 +505,10 @@ function famiooSeoHtmlPlugin(): Plugin {
           .replace(`<title>${homeTitle}</title>`, `<title>${escapedTitle}</title>`)
           .replaceAll(homeTitle, escapedTitle)
           .replace(
+            /<meta\s+property="og:type"\s+content="[^"]*"\s*\/>/,
+            `<meta property="og:type" content="${route.ogType ?? 'website'}" />`
+          )
+          .replace(
             /<meta\s+name="description"\s+content="[^"]*"\s*\/>/,
             `<meta name="description" content="${escapedDesc}" />`
           )
@@ -265,7 +534,9 @@ function famiooSeoHtmlPlugin(): Plugin {
           html = html.replace('</head>', `  ${route.extraJsonLd}\n  </head>`);
         }
 
-        fs.writeFileSync(path.join(distDir, route.filename), html, 'utf8');
+        const outPath = path.join(distDir, route.filename);
+        fs.mkdirSync(path.dirname(outPath), { recursive: true });
+        fs.writeFileSync(outPath, html, 'utf8');
       }
     },
   };

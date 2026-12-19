@@ -65,6 +65,13 @@ export const LegalSupportPage: React.FC<LegalSupportPageProps> = ({
               <span>FAQ</span>
             </a>
             <a
+              href="/blog"
+              onClick={(e) => handleLinkClick(e, 'blog')}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors bg-[#FCFAF7] text-[#2D4734] border-[#D8E2D8] hover:bg-white"
+            >
+              <span>Blog</span>
+            </a>
+            <a
               href="/privacy"
               onClick={(e) => handleLinkClick(e, 'privacy')}
               className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors ${

@@ -7,6 +7,10 @@ export type AppPageRoute =
   | 'home'
   | 'pricing'
   | 'faq'
+  | 'blog'
+  | 'blog-organise-family-life'
+  | 'blog-vs-whatsapp'
+  | 'blog-chores-by-age'
   | 'privacy'
   | 'terms'
   | 'support';

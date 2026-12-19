@@ -62,6 +62,13 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
             FAQ
           </a>
           <a
+            href="/blog"
+            onClick={(e) => handleLinkClick(e, 'blog')}
+            className="inline-flex items-center px-4 py-2.5 rounded-full bg-white border border-[#D8E2D8] hover:border-[#6B8F71] text-[#2D4734] text-sm font-semibold transition-colors"
+          >
+            Blog
+          </a>
+          <a
             href="/support"
             onClick={(e) => handleLinkClick(e, 'support')}
             className="inline-flex items-center px-4 py-2.5 rounded-full bg-white border border-[#D8E2D8] hover:border-[#6B8F71] text-[#2D4734] text-sm font-semibold transition-colors"

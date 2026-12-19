@@ -24,6 +24,22 @@
       "destination": "/faq.html"
     },
     {
+      "source": "/blog",
+      "destination": "/blog.html"
+    },
+    {
+      "source": "/blog/how-to-organise-family-life-mental-load-shared-calendar-private-photos",
+      "destination": "/blog/how-to-organise-family-life-mental-load-shared-calendar-private-photos.html"
+    },
+    {
+      "source": "/blog/famioo-vs-whatsapp-family-group-chat",
+      "destination": "/blog/famioo-vs-whatsapp-family-group-chat.html"
+    },
+    {
+      "source": "/blog/chores-by-age-kids-teens-without-nagging",
+      "destination": "/blog/chores-by-age-kids-teens-without-nagging.html"
+    },
+    {
       "source": "/privacy",
       "destination": "/privacy.html"
     },

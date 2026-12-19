@@ -19,8 +19,21 @@ import { LegalModal } from './components/LegalModal';
 import { LegalSupportPage } from './components/LegalSupportPage';
 import { PricingPage, type AppPageRoute } from './components/PricingPage';
 import { FaqPage, FAMIOO_FAQS } from './components/FaqPage';
+import { BlogIndexPage } from './components/BlogIndexPage';
+import { BlogPostPage } from './components/BlogPostPage';
 import { NotFoundPage } from './components/NotFoundPage';
 import { FAMIOO_CORE_DESCRIPTION } from './config/appStore';
+import {
+  CHORES_BY_AGE_FAQS,
+  CHORES_BY_AGE_POST,
+  ORGANISE_FAMILY_LIFE_FAQS,
+  ORGANISE_FAMILY_LIFE_POST,
+  VS_WHATSAPP_FAQS,
+  VS_WHATSAPP_POST,
+  type BlogFaqItem,
+  type BlogPostMeta,
+  type BlogPostRoute,
+} from './data/blogData';
 
 type AppRoute = AppPageRoute | 'not-found';
 
@@ -29,6 +42,16 @@ function getRouteFromPath(pathname: string): AppRoute {
   if (clean === '' || clean === '/') return 'home';
   if (clean === '/pricing') return 'pricing';
   if (clean === '/faq') return 'faq';
+  if (clean === '/blog') return 'blog';
+  if (clean === ORGANISE_FAMILY_LIFE_POST.slug) {
+    return 'blog-organise-family-life';
+  }
+  if (clean === VS_WHATSAPP_POST.slug) {
+    return 'blog-vs-whatsapp';
+  }
+  if (clean === CHORES_BY_AGE_POST.slug) {
+    return 'blog-chores-by-age';
+  }
   if (clean === '/privacy') return 'privacy';
   if (clean === '/terms') return 'terms';
   if (clean === '/support') return 'support';
@@ -40,6 +63,7 @@ interface RouteSeoMeta {
   description: string;
   canonical: string;
   robots: string;
+  ogType?: 'website' | 'article';
 }
 
 const ROUTE_META: Record<AppRoute, RouteSeoMeta> = {
@@ -62,6 +86,34 @@ const ROUTE_META: Record<AppRoute, RouteSeoMeta> = {
       'Answers about Famioo, the private family social and organiser app for iPhone: pricing, free trial, family members, privacy and Android availability.',
     canonical: 'https://famioo.app/faq',
     robots: 'index, follow',
+  },
+  blog: {
+    title: 'Famioo Blog — Family Organisation, Shared Calendars & Private Photos',
+    description:
+      'Guides for parents on reducing the mental load of family life, keeping a shared family calendar, and sharing family photos privately.',
+    canonical: 'https://famioo.app/blog',
+    robots: 'index, follow',
+  },
+  'blog-organise-family-life': {
+    title: ORGANISE_FAMILY_LIFE_POST.metaTitle,
+    description: ORGANISE_FAMILY_LIFE_POST.metaDescription,
+    canonical: `https://famioo.app${ORGANISE_FAMILY_LIFE_POST.slug}`,
+    robots: 'index, follow',
+    ogType: 'article',
+  },
+  'blog-vs-whatsapp': {
+    title: VS_WHATSAPP_POST.metaTitle,
+    description: VS_WHATSAPP_POST.metaDescription,
+    canonical: `https://famioo.app${VS_WHATSAPP_POST.slug}`,
+    robots: 'index, follow',
+    ogType: 'article',
+  },
+  'blog-chores-by-age': {
+    title: CHORES_BY_AGE_POST.metaTitle,
+    description: CHORES_BY_AGE_POST.metaDescription,
+    canonical: `https://famioo.app${CHORES_BY_AGE_POST.slug}`,
+    robots: 'index, follow',
+    ogType: 'article',
   },
   privacy: {
     title: 'Privacy Policy | Famioo',
@@ -105,6 +157,71 @@ const FAQ_PAGE_JSON_LD = {
     },
   })),
 };
+
+function buildArticleJsonLd(post: BlogPostMeta) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: post.title,
+    description: post.metaDescription,
+    datePublished: post.publishedDate,
+    dateModified: post.publishedDate,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': `https://famioo.app${post.slug}`,
+    },
+    image: 'https://famioo.app/og-image.jpg',
+    author: {
+      '@type': 'Organization',
+      name: 'Famioo',
+      url: 'https://famioo.app',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Famioo',
+      url: 'https://famioo.app',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://famioo.app/og-image.jpg',
+      },
+    },
+  };
+}
+
+function buildFaqJsonLd(items: BlogFaqItem[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  };
+}
+
+const BLOG_POST_ARTICLE_JSON_LD_MAP: Record<BlogPostRoute, object> = {
+  'blog-organise-family-life': buildArticleJsonLd(ORGANISE_FAMILY_LIFE_POST),
+  'blog-vs-whatsapp': buildArticleJsonLd(VS_WHATSAPP_POST),
+  'blog-chores-by-age': buildArticleJsonLd(CHORES_BY_AGE_POST),
+};
+
+const BLOG_POST_FAQ_JSON_LD_MAP: Record<BlogPostRoute, object> = {
+  'blog-organise-family-life': buildFaqJsonLd(ORGANISE_FAMILY_LIFE_FAQS),
+  'blog-vs-whatsapp': buildFaqJsonLd(VS_WHATSAPP_FAQS),
+  'blog-chores-by-age': buildFaqJsonLd(CHORES_BY_AGE_FAQS),
+};
+
+function isBlogPostRoute(route: AppRoute): route is BlogPostRoute {
+  return (
+    route === 'blog-organise-family-life' ||
+    route === 'blog-vs-whatsapp' ||
+    route === 'blog-chores-by-age'
+  );
+}
 
 const SUPPORT_FAQ_JSON_LD = {
   '@context': 'https://schema.org',
@@ -189,6 +306,7 @@ export default function App() {
 
     setMetaContent('meta[name="description"]', meta.description);
     setMetaContent('meta[name="robots"]', meta.robots);
+    setMetaContent('meta[property="og:type"]', meta.ogType ?? 'website');
     setMetaContent('meta[property="og:title"]', meta.title);
     setMetaContent('meta[property="og:description"]', meta.description);
     setMetaContent('meta[property="og:url"]', meta.canonical);
@@ -206,6 +324,8 @@ export default function App() {
         ? FAQ_PAGE_JSON_LD
         : activeRoute === 'support'
         ? SUPPORT_FAQ_JSON_LD
+        : isBlogPostRoute(activeRoute)
+        ? BLOG_POST_FAQ_JSON_LD_MAP[activeRoute]
         : null;
 
     if (faqSchemaForRoute) {
@@ -219,10 +339,34 @@ export default function App() {
     } else if (existingFaqScript) {
       existingFaqScript.remove();
     }
+
+    const existingArticleScript = document.querySelector('script[data-famioo-article="true"]');
+    if (isBlogPostRoute(activeRoute)) {
+      const script = existingArticleScript ?? document.createElement('script');
+      script.setAttribute('type', 'application/ld+json');
+      script.setAttribute('data-famioo-article', 'true');
+      script.textContent = JSON.stringify(BLOG_POST_ARTICLE_JSON_LD_MAP[activeRoute]);
+      if (!existingArticleScript) {
+        document.head.appendChild(script);
+      }
+    } else if (existingArticleScript) {
+      existingArticleScript.remove();
+    }
   }, [activeRoute]);
 
   const navigateToRoute = useCallback((route: AppPageRoute, sectionId?: string) => {
-    const targetPath = route === 'home' ? (sectionId ? `/#${sectionId}` : '/') : `/${route}`;
+    const targetPath =
+      route === 'home'
+        ? sectionId
+          ? `/#${sectionId}`
+          : '/'
+        : route === 'blog-organise-family-life'
+        ? ORGANISE_FAMILY_LIFE_POST.slug
+        : route === 'blog-vs-whatsapp'
+        ? VS_WHATSAPP_POST.slug
+        : route === 'blog-chores-by-age'
+        ? CHORES_BY_AGE_POST.slug
+        : `/${route}`;
     if (window.location.pathname + window.location.hash !== targetPath) {
       window.history.pushState({}, '', targetPath);
     }
@@ -310,6 +454,13 @@ export default function App() {
         <PricingPage onNavigate={(route) => navigateToRoute(route)} />
       ) : activeRoute === 'faq' ? (
         <FaqPage onNavigate={(route) => navigateToRoute(route)} />
+      ) : activeRoute === 'blog' ? (
+        <BlogIndexPage onNavigate={(route) => navigateToRoute(route)} />
+      ) : isBlogPostRoute(activeRoute) ? (
+        <BlogPostPage
+          route={activeRoute}
+          onNavigate={(route) => navigateToRoute(route)}
+        />
       ) : (
         <LegalSupportPage
           page={activeRoute}

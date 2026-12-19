@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X, Shield, Sparkles, ChevronRight } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Menu, X, Shield, Sparkles, ChevronRight, ChevronDown, BookOpen } from 'lucide-react';
 import type { AppPageRoute } from './PricingPage';
 import { APP_STORE_URL } from '../config/appStore';
+import { BLOG_POSTS } from '../data/blogData';
 
 interface NavbarProps {
   onOpenInteractiveDemo: (screenId?: string) => void;
@@ -20,6 +21,9 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [desktopBlogOpen, setDesktopBlogOpen] = useState(false);
+  const [mobileBlogOpen, setMobileBlogOpen] = useState(false);
+  const blogMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -29,7 +33,25 @@ export const Navbar: React.FC<NavbarProps> = ({
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        blogMenuRef.current &&
+        !blogMenuRef.current.contains(e.target as Node)
+      ) {
+        setDesktopBlogOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
   const showSolidBar = isScrolled || isSubpage;
+  const isBlogRoute =
+    activeRoute === 'blog' ||
+    activeRoute === 'blog-organise-family-life' ||
+    activeRoute === 'blog-vs-whatsapp' ||
+    activeRoute === 'blog-chores-by-age';
 
   const handleSectionLink = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -85,7 +107,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </a>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden md:flex items-center gap-5 lg:gap-7">
+            <nav className="hidden md:flex items-center gap-4 lg:gap-6">
               <a
                 href="/#about"
                 onClick={(e) => handleSectionLink(e, 'about')}
@@ -134,7 +156,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <a
                 href="/#how-it-works"
                 onClick={(e) => handleSectionLink(e, 'how-it-works')}
-                className={`hidden lg:inline-block text-sm font-medium whitespace-nowrap transition-colors ${
+                className={`hidden xl:inline-block text-sm font-medium whitespace-nowrap transition-colors ${
                   showSolidBar
                     ? 'text-[#6B7280] hover:text-[#1A1A2E]'
                     : 'text-white/85 hover:text-white drop-shadow-xs'
@@ -171,6 +193,70 @@ export const Navbar: React.FC<NavbarProps> = ({
               >
                 FAQ
               </a>
+
+              {/* Desktop Blog Dropdown */}
+              <div className="relative" ref={blogMenuRef}>
+                <button
+                  type="button"
+                  onClick={() => setDesktopBlogOpen((prev) => !prev)}
+                  aria-expanded={desktopBlogOpen}
+                  aria-haspopup="true"
+                  className={`inline-flex items-center gap-1 text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                    isBlogRoute
+                      ? showSolidBar
+                        ? 'text-[#2D4734] font-semibold'
+                        : 'text-white font-semibold'
+                      : showSolidBar
+                      ? 'text-[#6B7280] hover:text-[#1A1A2E]'
+                      : 'text-white/85 hover:text-white drop-shadow-xs'
+                  }`}
+                  id="nav-link-blog"
+                >
+                  <span>Blog</span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 transition-transform ${
+                      desktopBlogOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+
+                {desktopBlogOpen && (
+                  <div className="absolute right-0 mt-3 w-80 bg-white rounded-2xl shadow-xl border border-slate-200 p-2 z-50 text-left">
+                    <a
+                      href="/blog"
+                      onClick={(e) => {
+                        setDesktopBlogOpen(false);
+                        handlePageLink(e, 'blog');
+                      }}
+                      className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold text-[#1A1A2E] hover:bg-[#EBF2EC] hover:text-[#2D4734] transition-colors"
+                      id="nav-dropdown-blog-index"
+                    >
+                      <BookOpen className="w-4 h-4 text-[#6B8F71] shrink-0" />
+                      <span>All Blog Posts</span>
+                    </a>
+                    <div className="my-1 border-t border-slate-100" />
+                    <div className="space-y-1">
+                      {BLOG_POSTS.map((post, idx) => (
+                        <a
+                          key={post.route}
+                          href={post.slug}
+                          onClick={(e) => {
+                            setDesktopBlogOpen(false);
+                            handlePageLink(e, post.route);
+                          }}
+                          className="block px-3 py-2 rounded-xl hover:bg-[#EBF2EC]/70 transition-colors"
+                          id={`nav-dropdown-blog-post-${idx}`}
+                        >
+                          <span className="block text-xs font-medium text-[#1A1A2E] leading-snug">
+                            {post.title}
+                          </span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
               <a
                 href="/support"
                 onClick={(e) => handlePageLink(e, 'support')}
@@ -317,6 +403,56 @@ export const Navbar: React.FC<NavbarProps> = ({
                 FAQ
                 <ChevronRight className="w-4 h-4 text-stone-400" />
               </a>
+
+              {/* Mobile Sidebar Blog Dropdown */}
+              <div className="border-b border-stone-100 pb-2">
+                <button
+                  type="button"
+                  onClick={() => setMobileBlogOpen((prev) => !prev)}
+                  aria-expanded={mobileBlogOpen}
+                  className="w-full text-lg font-medium text-[#1A1A2E] py-2 flex items-center justify-between cursor-pointer"
+                  id="mobile-nav-blog-toggle"
+                >
+                  <span>Blog</span>
+                  <ChevronDown
+                    className={`w-4 h-4 text-stone-400 transition-transform ${
+                      mobileBlogOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+                {mobileBlogOpen && (
+                  <div className="pl-3 pt-1 pb-2 space-y-2">
+                    <a
+                      href="/blog"
+                      onClick={(e) => {
+                        setMobileMenuOpen(false);
+                        setMobileBlogOpen(false);
+                        handlePageLink(e, 'blog');
+                      }}
+                      className="block text-sm font-semibold text-[#2D4734] py-1.5"
+                      id="mobile-nav-blog-index"
+                    >
+                      All Blog Posts
+                    </a>
+                    {BLOG_POSTS.map((post, idx) => (
+                      <a
+                        key={post.route}
+                        href={post.slug}
+                        onClick={(e) => {
+                          setMobileMenuOpen(false);
+                          setMobileBlogOpen(false);
+                          handlePageLink(e, post.route);
+                        }}
+                        className="block text-sm text-[#5C574F] hover:text-[#1A1A2E] py-1 leading-snug"
+                        id={`mobile-nav-blog-post-${idx}`}
+                      >
+                        {post.title}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+
               <a
                 href="/support"
                 onClick={(e) => {

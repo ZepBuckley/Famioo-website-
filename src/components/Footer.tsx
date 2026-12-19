@@ -99,6 +99,15 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <a
+                  href="/blog"
+                  onClick={(e) => handlePageLinkClick(e, 'blog')}
+                  className="hover:text-[#6B8F71] transition-colors cursor-pointer inline-block"
+                >
+                  Blog
+                </a>
+              </li>
+              <li>
+                <a
                   href={APP_STORE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
